@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio · Miguel Ángel Serrano García</title>
+  <meta name="description" content="Portfolio de proyectos de Miguel Ángel Serrano García: coche RC de UPM Racing (Formula Student Academy) y formación práctica en mecánica de motos con EMA Competición.">
+  <link rel="canonical" href="https://miguelangelserranogarcia.com/portfolio/">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js"></script>
+  <style>
+    .project { margin: 3em 0 0; padding-top: 2.4em; border-top: 1px solid var(--line); }
+    .project:first-of-type { border-top: 0; padding-top: 0; }
+    .project .when { font-family: var(--sans); font-size: .72rem; text-transform: uppercase; letter-spacing: .16em; color: var(--gold); }
+    .project h2 { margin: .15em 0 .2em; }
+    .project .org { margin: 0 0 1.2em; color: var(--muted); font-style: italic; }
+    .project .body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+    @media (max-width: 820px) { .project .body { grid-template-columns: 1fr; } }
+    .project .text p { margin: 0 0 1em; }
+    .project .text ul { margin: 0 0 1em; padding-left: 1.1em; }
+    .project .text li { margin: .35em 0; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--line); padding: 8px; }
+    .gallery figure.wide { grid-column: 1 / -1; }
+    .gallery img { display: block; width: 100%; height: 220px; object-fit: cover; }
+    .gallery figure.wide img { height: 300px; }
+    .gallery figcaption { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: .4em; }
+    .chips span { font-family: var(--sans); font-size: .74rem; letter-spacing: .06em; padding: .3em .75em; border: 1px solid var(--line); background: var(--surface); }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Miguel Ángel Serrano García</a>
+      <nav>
+        <a href="./" aria-current="page">Portfolio</a>
+        <a href="../diseno-mecanico/">Diseño mecánico</a>
+        <a href="../motores-termicos/">Motores térmicos</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Sección</p>
+      <h1>Portfolio</h1>
+      <p class="lead">Proyectos y formación práctica, contados con lo que hice en cada uno y lo que me llevé.</p>
+    </div>
+  </div>
+
+  <main class="wrap">
+
+    <article class="project" id="coche-rc">
+      <span class="when">oct 2024 – ago 2025</span>
+      <h2>Coche RC de UPM Racing</h2>
+      <p class="org">Formula Student Academy · UPM Racing</p>
+      <div class="body">
+        <div class="text">
+          <p>Un coche radiocontrolado diseñado, fabricado y probado en equipo dentro de la academia de Formula Student. Hicimos el ciclo completo, desde el concepto hasta la fabricación, con la vista puesta en que fuera adaptable, rápido y seguro.</p>
+          <ul>
+            <li>Suspensión trasera con juntas cardan: un único eje motriz y, aun así, movimiento vertical independiente en cada rueda para mejorar la tracción.</li>
+            <li>Módulo de dirección propio, con su geometría de suspensión, integrado en la parte delantera del chasis.</li>
+            <li>Electrónica y control modulares con Arduino y Bluetooth, con un protocolo de seguridad por etapas (TSMS, Ready To Drive y Motor On).</li>
+            <li>Simulaciones aerodinámicas del alerón trasero para ganar carga y estabilidad.</li>
+            <li>Piezas impresas en 3D en PLA y ABS según la función de cada una, fabricadas con el FabLab de la ETSIDI.</li>
+          </ul>
+          <p>Mi parte estuvo en el diseño en CAD y la validación por elementos finitos de la suspensión, la disposición de la transmisión trasera con junta cardan y la integración de la electrónica. Al final defendimos el diseño ante ingenieros de la industria.</p>
+          <p>Del estudio de los ángulos de la junta cardan salió después un pequeño programa que dibuja el layout y los ángulos. Lo convertí en el <a href="../diseno-mecanico/junta-cardan/">simulador de doble junta cardan</a> de esta web.</p>
+          <div class="chips"><span>CAD</span><span>FEA</span><span>Juntas cardan</span><span>Arduino</span><span>Impresión 3D</span><span>Trabajo en equipo</span></div>
+        </div>
+        <div class="gallery">
+          <figure class="wide"><img src="img/rc-suspension.jpg" alt="Render de la suspensión y la dirección del coche RC" loading="lazy"><figcaption>Dirección y suspensión trasera con juntas cardan.</figcaption></figure>
+          <figure><img src="img/rc-render.jpg" alt="Render de la planta del coche RC" loading="lazy"><figcaption>Vista general del chasis.</figcaption></figure>
+          <figure><img src="img/rc-equipo.jpg" alt="Miguel Ángel con el coche RC terminado" loading="lazy"><figcaption>El coche terminado, el día de la presentación.</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="ema">
+      <span class="when">julio 2024</span>
+      <h2>Mecánica básica de motocicletas</h2>
+      <p class="org">EMA Competición</p>
+      <div class="body">
+        <div class="text">
+          <p>Formación práctica en taller con el equipo de EMA Competición, antes de entrar en MotoStudent. Fue mi primer contacto serio con una moto de competición por dentro, y mucho de lo que aprendí ahí lo uso ahora en el equipo.</p>
+          <ul>
+            <li>Montaje completo de la moto e integración de sistemas: colocación del motor, recorrido del cableado y cómo la distribución de los componentes y sus interferencias afectan a la dinámica.</li>
+            <li>Montaje y desmontaje de neumáticos en la llanta y equilibrado de ruedas para evitar vibraciones y asegurar la estabilidad en pista.</li>
+            <li>Inspección y mantenimiento de motores de dos y cuatro tiempos: diagnóstico de fallos habituales, desgaste de componentes y mantenimiento preventivo.</li>
+          </ul>
+          <div class="chips"><span>Mecánica de motos</span><span>Motores 2T y 4T</span><span>Equilibrado</span><span>Diagnóstico</span></div>
+        </div>
+        <div class="gallery">
+          <figure class="wide"><img src="img/ema-equilibrado.jpg" alt="Equilibrado de una rueda de moto de competición" loading="lazy"><figcaption>Equilibrado de rueda.</figcaption></figure>
+          <figure><img src="img/ema-montaje.jpg" alt="Montaje de una moto en el taller de EMA Competición" loading="lazy"><figcaption>Montaje e integración.</figcaption></figure>
+          <figure><img src="img/ema-motor.jpg" alt="Mantenimiento de un motor de moto" loading="lazy"><figcaption>Mantenimiento de motor.</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site"><div class="wrap">© 2026 Miguel Ángel Serrano García</div></footer>
+</body>
+</html>
