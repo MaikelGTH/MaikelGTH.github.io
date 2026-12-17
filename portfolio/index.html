@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio · Miguel Ángel Serrano García</title>
-  <meta name="description" content="Portfolio de proyectos de Miguel Ángel Serrano García: coche RC de UPM Racing (Formula Student Academy) y formación práctica en mecánica de motos con EMA Competición.">
+  <meta name="description" content="Portfolio de proyectos de Miguel Ángel Serrano García: coche RC de UPM Racing, casa térmica, restauración de un kart y formación en mecánica de motos con EMA Competición.">
   <link rel="canonical" href="https://miguelangelserranogarcia.com/portfolio/">
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/theme.js"></script>
@@ -66,13 +66,51 @@
             <li>Piezas impresas en 3D en PLA y ABS según la función de cada una, fabricadas con el FabLab de la ETSIDI.</li>
           </ul>
           <p>Mi parte estuvo en el diseño en CAD y la validación por elementos finitos de la suspensión, la disposición de la transmisión trasera con junta cardan y la integración de la electrónica. Al final defendimos el diseño ante ingenieros de la industria.</p>
+          <p>La electrónica la monté yo: un Arduino que recibe las órdenes por Bluetooth desde una aplicación en la tableta, un driver IBT-2 para el motor de tracción, un servo para la dirección y un pack de baterías de litio, todo sobre soportes impresos.</p>
           <p>Del estudio de los ángulos de la junta cardan salió después un pequeño programa que dibuja el layout y los ángulos. Lo convertí en el <a href="../diseno-mecanico/junta-cardan/">simulador de doble junta cardan</a> de esta web.</p>
-          <div class="chips"><span>CAD</span><span>FEA</span><span>Juntas cardan</span><span>Arduino</span><span>Impresión 3D</span><span>Trabajo en equipo</span></div>
+          <div class="chips"><span>CAD</span><span>FEA</span><span>CFD</span><span>Juntas cardan</span><span>Arduino</span><span>Impresión 3D</span><span>Trabajo en equipo</span></div>
         </div>
         <div class="gallery">
-          <figure class="wide"><img src="img/rc-suspension.jpg" alt="Render de la suspensión y la dirección del coche RC" loading="lazy"><figcaption>Dirección y suspensión trasera con juntas cardan.</figcaption></figure>
-          <figure><img src="img/rc-render.jpg" alt="Render de la planta del coche RC" loading="lazy"><figcaption>Vista general del chasis.</figcaption></figure>
-          <figure><img src="img/rc-equipo.jpg" alt="Miguel Ángel con el coche RC terminado" loading="lazy"><figcaption>El coche terminado, el día de la presentación.</figcaption></figure>
+          <figure class="wide"><img src="img/rc-cad.jpg" alt="Modelo CAD completo del coche RC" loading="lazy"><figcaption>Modelo completo en CAD.</figcaption></figure>
+          <figure class="wide"><img src="img/rc-cfd-aleron.jpg" alt="Líneas de corriente alrededor del alerón trasero en Ansys" loading="lazy"><figcaption>Simulación CFD del alerón trasero.</figcaption></figure>
+          <figure><img src="img/rc-electronica.jpg" alt="Montaje de la electrónica: Arduino, driver, servo, motor y baterías" loading="lazy"><figcaption>Electrónica y control por Bluetooth.</figcaption></figure>
+          <figure><img src="img/rc-piezas-impresas.jpg" alt="Piezas de la dirección preparadas para imprimir" loading="lazy"><figcaption>Dirección de piñón y cremallera lista para imprimir.</figcaption></figure>
+          <figure class="wide"><img src="img/rc-equipo.jpg" alt="El equipo con el coche RC terminado" loading="lazy"><figcaption>El coche terminado, el día de la presentación.</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="casa-termica">
+      <span class="when">Laboratorio</span>
+      <h2>Casa térmica: conducción en paredes compuestas</h2>
+      <p class="org">Transmisión de calor · UPM</p>
+      <div class="body">
+        <div class="text">
+          <p>Práctica de laboratorio en grupo sobre conducción en régimen estacionario. Una fuente de calor dentro de una caja cerrada calienta cuatro paredes distintas: vidrio, pladur y dos paredes compuestas de poliespán, madera y cámara de aire.</p>
+          <p>Con termopares a ambos lados de cada capa medimos las temperaturas hasta llegar al régimen estacionario y, a partir de ellas, calculamos el flujo de calor, la conductividad de cada material, los coeficientes de convección y el coeficiente global de cada pared, siempre con su incertidumbre.</p>
+          <p>Lo interesante fue ver cuánto pesa cada capa en el aislamiento: el poliespán, con una conductividad del orden de 0,02 W/(m·K), se lleva casi todo el salto de temperatura, mientras que en la madera de al lado apenas cae medio grado.</p>
+          <div class="chips"><span>Termopares</span><span>Conducción</span><span>Convección</span><span>Incertidumbre</span></div>
+        </div>
+        <div class="gallery">
+          <figure><img src="img/casa-termica-montaje.jpg" alt="Caja con la fuente de calor y las cuatro paredes de ensayo" loading="lazy"><figcaption>Montaje con las cuatro paredes.</figcaption></figure>
+          <figure><img src="img/casa-termica-medidas.jpg" alt="Medidores de temperatura con termopares durante el ensayo" loading="lazy"><figcaption>Lectura de temperaturas en régimen estacionario.</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="kart">
+      <span class="when">desde 2023</span>
+      <h2>Restauración de un kart de competición</h2>
+      <p class="org">Proyecto personal</p>
+      <div class="body">
+        <div class="text">
+          <p>Un kart de competición de los años 2000 que estoy devolviendo a pista por mi cuenta, revisando el chasis, los mandos y la transmisión.</p>
+          <p>Las piezas que ya no se encuentran las fabrico o las adapto, con soldadura MIG cuando hace falta, y ajusto holguras y tolerancias para que todo vuelva a trabajar como debe. Es donde más he aprendido de taller: medir, desmontar, entender por qué algo falla y arreglarlo con lo que hay.</p>
+          <div class="chips"><span>Taller</span><span>Soldadura MIG</span><span>Fabricación a medida</span><span>Puesta a punto</span></div>
+        </div>
+        <div class="gallery">
+          <figure><img src="img/kart-buje.jpg" alt="Pieza del kart durante la restauración" loading="lazy"><figcaption>Pieza del kart durante la restauración.</figcaption></figure>
+          <figure><img src="img/kart-detalle.jpg" alt="Detalle del chasis del kart durante la revisión" loading="lazy"><figcaption>Detalle del chasis durante la revisión.</figcaption></figure>
         </div>
       </div>
     </article>
