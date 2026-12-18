@@ -199,6 +199,11 @@ PROJECTS = [
 ]
 
 e = html.escape
+import hashlib
+def V(rel):
+    '''Añade ?v=<hash> para que el navegador no use una copia vieja al publicar cambios.'''
+    full = os.path.normpath(os.path.join(P, rel))
+    return rel + '?v=' + hashlib.md5(open(full, 'rb').read()).hexdigest()[:8]
 
 def L(es, en, tag='span', cls='', raw=False):
     a, b = (es, en) if raw else (e(es), e(en))
@@ -330,11 +335,11 @@ page = '''<!doctype html>
   <title>Portfolio · Miguel Ángel Serrano García</title>
   <meta name="description" content="Portfolio de proyectos de Miguel Ángel Serrano García: MotoStudent, CAD y CNC, coche RC de UPM Racing, ensayos y restauración de un kart.">
   <link rel="canonical" href="https://miguelangelserranogarcia.com/portfolio/">
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="''' + V('../assets/style.css') + '''">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
-  <link rel="stylesheet" href="portfolio.css">
-  <script src="../assets/theme.js"></script>
-  <script src="../assets/lang.js"></script>
+  <link rel="stylesheet" href="''' + V('portfolio.css') + '''">
+  <script src="''' + V('../assets/theme.js') + '''"></script>
+  <script src="''' + V('../assets/lang.js') + '''"></script>
 </head>
 <body>
   <header class="site">
@@ -363,9 +368,9 @@ page = '''<!doctype html>
   </main>
 
   <footer class="site"><div class="wrap">© 2026 Miguel Ángel Serrano García</div></footer>
-  <script src="portfolio.js"></script>
+  <script src="''' + V('portfolio.js') + '''"></script>
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
-  <script type="module" src="estribo3d.js"></script>
+  <script type="module" src="''' + V('estribo3d.js') + '''"></script>
 </body>
 </html>
 '''
