@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const story = document.querySelector('.story');
 const canvas = story && story.querySelector('canvas.model');
@@ -17,23 +18,25 @@ function init() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.45;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.02).texture;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x6b6157, 1.4));
 
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
   camera.position.set(0, 0, 7.2);
 
-  const key = new THREE.DirectionalLight(0xfff1dc, 2.2); key.position.set(3, 4, 5); scene.add(key);
-  const rim = new THREE.DirectionalLight(0xd06a36, 2.5); rim.position.set(-4, -1, -3); scene.add(rim);
+  const key = new THREE.DirectionalLight(0xffffff, 3.2); key.position.set(3, 4, 6); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xdfe6ee, 1.6); fill.position.set(-5, 2, 4); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xd06a36, 1.4); rim.position.set(-4, -1, -3); scene.add(rim);
 
   const pivot = new THREE.Group(); scene.add(pivot);
 
   // Aluminio mecanizado
-  const alu = new THREE.MeshPhysicalMaterial({ color: 0xd3d6d9, metalness: 1, roughness: 0.27, clearcoat: 0.3, clearcoatRoughness: 0.4, side: THREE.DoubleSide });
+  const alu = new THREE.MeshPhysicalMaterial({ color: 0xe4e7ea, metalness: 0.85, roughness: 0.32, envMapIntensity: 1.6, clearcoat: 0.3, clearcoatRoughness: 0.4, side: THREE.DoubleSide });
   const wire = new THREE.MeshBasicMaterial({ color: 0xc9a96e, wireframe: true, transparent: true, opacity: 0 });
 
   const model = buildPeg(alu, wire);
@@ -52,7 +55,7 @@ function init() {
       const meshes = []; obj.traverse(o => { if (o.isMesh) meshes.push(o); });
       meshes.forEach(o => {
         o.material = alu;
-        o.geometry.computeVertexNormals && !o.geometry.attributes.normal && o.geometry.computeVertexNormals();
+        o.geometry = toCreasedNormals(o.geometry, THREE.MathUtils.degToRad(35));
         const w = new THREE.Mesh(o.geometry, wire.clone()); w.material.opacity = 0;
         o.add(w); wires.push(w);
       });
