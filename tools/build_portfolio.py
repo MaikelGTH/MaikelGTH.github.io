@@ -85,7 +85,8 @@ PROJECTS = [
          ('i', 'estribo-taller.jpg', 'Trabajo en el taller con piezas de la moto.', 'Workshop work on bike parts.'),
          ('v', 'motor-culata', 'Culata y distribución.', 'Cylinder head and valve train.'),
          ('v', 'motor-eje', 'Revisión de un eje de la caja.', 'Checking a gearbox shaft.'),
-         ('v', 'motor-embrague', 'Revisión de la campana de embrague.', 'Checking the clutch basket.')]),
+         ('v', 'motor-embrague', 'Revisión de la campana de embrague.', 'Checking the clutch basket.'),
+         ('v', 'motor-pieza', 'Revisando el desgaste de una pieza dañada.', 'Checking the wear on a damaged part.')]),
 
  dict(id='cam', when=('2026', '2026'),
   title=('Del CAD al CNC: diseño, CAM y programación Fagor', 'From CAD to CNC: design, CAM and Fagor programming'),
