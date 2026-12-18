@@ -159,3 +159,6 @@ video.clip, video.bg { pointer-events: none; user-select: none; -webkit-user-sel
 .story .word.back { color: rgba(236,230,218,.06); -webkit-text-stroke: 1px rgba(236,230,218,.18); }
 .story-step a.dl { display: inline-block; margin-top: .7em; font-family: var(--sans); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; padding: .5em .9em; border: 1px solid #c9a96e; text-decoration: none; }
 .story-step a.dl:hover { background: #c9a96e; color: #141615; }
+/* Al cambiar de paso, el texto que se va desaparece rápido y el nuevo entra después, para que no se monten */
+.story-step { transition: opacity .2s ease, transform .2s ease; }
+.story-step.active { transition: opacity .55s ease .22s, transform .55s cubic-bezier(.2,.7,.2,1) .22s; }
