@@ -170,6 +170,7 @@ page = f'''<!doctype html>
   </header>
 
   <section class="hero" aria-label="Inicio">
+    <div class="hero-bg" aria-hidden="true"><video class="clip" src="assets/hero.mp4" poster="assets/hero.jpg" muted autoplay loop playsinline preload="metadata" disablepictureinpicture></video></div>
     <div class="hero-word" aria-hidden="true"><span>MIGUEL ÁNGEL</span><span>SERRANO GARCÍA</span></div>
     <canvas class="peg" data-model="portfolio/model/estribo.glb" aria-hidden="true"></canvas>
     <div class="dims" aria-hidden="true">
@@ -204,7 +205,7 @@ page = f'''<!doctype html>
     </div>
   </section>
 
-  <section class="stats">
+  <section class="stats bp">
     <div><b data-count="12">0</b><span>{L('proyectos en el portfolio', 'projects in the portfolio')}</span></div>
     <div><b><em>−</em><i data-count="60">0</i><em>%</em></b><span>{L('de peso en el estribo frente al comercial', 'footpeg weight against the commercial one')}</span></div>
     <div><b data-count="2">0</b><span>{L('equipos de competición', 'racing teams')}</span></div>
@@ -217,7 +218,8 @@ page = f'''<!doctype html>
       <ul class="tl">{experience()}</ul>
     </section>
 
-    <section class="block" id="herramientas">
+    <section class="block bp bpwrap" id="herramientas">
+      <span class="bp-label">{L("LÁMINA 02 · HERRAMIENTAS", "SHEET 02 · TOOLS")}</span>
       <div class="sec-head reveal"><span class="kicker">02</span><h2>{L('Herramientas y simuladores', 'Tools and simulators')}</h2></div>
       <p class="intro reveal">{L('Programas que he escrito para entender mejor lo que diseño. Se usan desde el navegador.', 'Programs I wrote to understand what I design. They run in the browser.')}</p>
       <div class="tgrid">{tools()}</div>

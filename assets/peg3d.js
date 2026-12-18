@@ -20,6 +20,8 @@ function init() {
   scene.add(new THREE.HemisphereLight(0xffffff, 0xb8c0c8, 1.0));
   const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(3, 5, 6); scene.add(key);
   const blue = new THREE.DirectionalLight(0x6f9bd6, 1.2); blue.position.set(-5, -2, -3); scene.add(blue);
+  const tint = () => { const l = document.documentElement.getAttribute('data-theme') === 'light'; blue.color.set(l ? 0x6f9bd6 : 0xd4b98a); renderer.toneMappingExposure = l ? 1.2 : 1.05; };
+  addEventListener('themechange', tint); tint();
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100); camera.position.set(0, 0, 7);
   const mat = new THREE.MeshPhysicalMaterial({ color: 0xd4d8dc, metalness: 0.9, roughness: 0.26, clearcoat: 0.3, envMapIntensity: 1.5, side: THREE.DoubleSide });
   const pivot = new THREE.Group(); scene.add(pivot);

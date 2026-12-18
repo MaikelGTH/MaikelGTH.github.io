@@ -39,6 +39,7 @@ function init() {
   const alu = new THREE.MeshPhysicalMaterial({ color: 0xc9ced3, metalness: 0.95, roughness: 0.24, envMapIntensity: 1.25, clearcoat: 0.3, clearcoatRoughness: 0.4, side: THREE.DoubleSide });
   const wire = new THREE.MeshBasicMaterial({ color: 0x1f4e8c, wireframe: true, transparent: true, opacity: 0 });
 
+  const wireColor = new THREE.Color(0xd4b98a);
   const model = buildPeg(alu, wire);
   pivot.add(model.group);
 
@@ -66,12 +67,24 @@ function init() {
 
   // Fotogramas clave por paso: x (relativo al ancho), rotaciones, escala, fondo
   const K = [
-    { x: 0.00, y: 0.05, rx: 0.45, ry: 0.28, rz: -0.22, s: 1.25, bg: [245, 245, 242], w: 0 },
-    { x: 0.26, y: 0.02, rx: 0.35, ry: 1.75, rz: 0.45, s: 1.0, bg: [237, 241, 246], w: 0 },
-    { x: -0.24, y: 0.04, rx: 0.9, ry: 3.1, rz: -0.15, s: 1.15, bg: [246, 241, 235], w: 0 },
-    { x: 0.25, y: 0.02, rx: 0.2, ry: 4.6, rz: 1.15, s: 0.95, bg: [238, 243, 241], w: 1 },
-    { x: 0.00, y: 0.05, rx: 0.45, ry: 6.28 + 0.28, rz: -0.2, s: 1.3, bg: [245, 245, 242], w: 0 },
+    { x: 0.00, y: 0.05, rx: 0.45, ry: 0.28, rz: -0.22, s: 1.25, w: 0 },
+    { x: 0.26, y: 0.02, rx: 0.35, ry: 1.75, rz: 0.45, s: 1.0, w: 0 },
+    { x: -0.24, y: 0.04, rx: 0.9, ry: 3.1, rz: -0.15, s: 1.15, w: 0 },
+    { x: 0.25, y: 0.02, rx: 0.2, ry: 4.6, rz: 1.15, s: 0.95, w: 1 },
+    { x: 0.00, y: 0.05, rx: 0.45, ry: 6.28 + 0.28, rz: -0.2, s: 1.3, w: 0 },
   ];
+  // Fondos por tema: oscuro (grafito cálido) y claro (azul de plano)
+  const BG = {
+    dark: [[20, 21, 19], [18, 21, 24], [27, 23, 18], [19, 23, 21], [20, 21, 19]],
+    light: [[22, 52, 104], [19, 47, 96], [26, 58, 112], [17, 45, 92], [22, 52, 104]],
+  };
+  const theme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  function themeColors() {
+    const l = theme() === 'light';
+    wireColor.set(l ? 0xe8f0fa : 0xd4b98a);
+    rim.color.set(l ? 0x9fc3f0 : 0xd4b98a);
+  }
+  window.addEventListener('themechange', themeColors); themeColors();
   const smooth = t => t * t * (3 - 2 * t);
   const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -113,9 +126,9 @@ function init() {
     pivot.position.y = lerp(a.y, b.y, t) + (mobile ? 0.35 : 0) + Math.sin(idle * 0.8) * 0.03;
     pivot.rotation.set(lerp(a.rx, b.rx, t), lerp(a.ry, b.ry, t) + idle * 0.05, lerp(a.rz, b.rz, t));
     pivot.scale.setScalar(lerp(a.s, b.s, t) * (mobile ? 0.8 : 1));
-    if (model.wire) model.wire.forEach(m => { m.material.opacity = lerp(a.w, b.w, t) * 0.55; });
+    if (model.wire) model.wire.forEach(m => { m.material.opacity = lerp(a.w, b.w, t) * 0.55; m.material.color.copy(wireColor); });
     alu.opacity = 1;
-    const bg = a.bg.map((v, k) => Math.round(lerp(v, b.bg[k], t)));
+    const P = BG[theme()], bg = P[i].map((v, k) => Math.round(lerp(v, P[i + 1][k], t)));
     stage.style.setProperty('--story-bg', `rgb(${bg.join(',')})`);
     renderer.render(scene, camera);
   }
