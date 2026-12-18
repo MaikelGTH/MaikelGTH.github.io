@@ -93,7 +93,8 @@ Copia en el repo: tools/DISENO_WEB.txt
 -------------------------------------------------------------------
 5. LO QUE NECESITO DE MIGUEL ÁNGEL
 -------------------------------------------------------------------
-[ ] STEP (o STL) del estribo final y, si se puede, del estribo comercial.
+[x] STEP del estribo final (estribov2, 18 dic) -> portfolio/model/estribo.glb (252 KB, 11 062 caras, 88 x 21 x 22 mm).
+[ ] STEP del estribo comercial, para compararlos en 3D.
     -> Lo paso a GLB (trimesh/cadquery) y sustituye al modelo 3D simplificado.
     -> Ponerlo en una carpeta conectada o subirlo al chat.
 [ ] Peso real de los dos estribos (g) para el contador.
@@ -108,7 +109,8 @@ Copia en el repo: tools/DISENO_WEB.txt
 6. CÓMO CONVERTIR EL STEP A GLB (cuando llegue)
 -------------------------------------------------------------------
 pip install cadquery trimesh   (o: pip install gmsh trimesh)
-python3 tools/step_to_glb.py estribo.step portfolio/model/estribo.glb
+python3 tools/step_to_glb.py estribo.step portfolio/model/estribo.glb [tol_mm=0.01] [tol_rad=0.12]
+(usa cascadio + trimesh; probado con estribov2 el 18 dic)
 - Teselar con tolerancia 0,05 mm, unidades mm -> m (x0,001), centrar en el
   origen, eje largo en X. Objetivo < 1,5 MB (Draco opcional).
 - three.js lo carga con GLTFLoader; si no existe, usa el modelo simplificado.
@@ -121,3 +123,13 @@ python3 tools/step_to_glb.py estribo.step portfolio/model/estribo.glb
 - CAD a CNC: trayectoria de herramienta dibujándose con el scroll (SVG stroke).
 - Traducir portada, Diseño mecánico y Motores térmicos.
 - Cursor personalizado y transiciones entre páginas (View Transitions API).
+
+-------------------------------------------------------------------
+8. DATOS DEL CÁLCULO DEL ESTRIBO (de su script dimensionado_estribo_preliminar_fatiga.py)
+-------------------------------------------------------------------
+- Aluminio 6082-T6: Sy 260 MPa, Sut 310 MPa, Se' 95 MPa, E 70 GPa.
+- Factores: ka 0,85, kb automático (Shigley), ke 0,814, extra 0,9, Kf 1,7.
+- Ciclo: Fmax y Fmin = -Fmax/5, momento F*L en sección tubular.
+- Criterios: Goodman (fatiga), Langer (estática), ASME; vida con curva S-N
+  (0,9 Sut a 1e3 ciclos, Se a 5e8). Optimiza el diámetro con fsolve para un FoS objetivo.
+- En la web solo se citan material, criterios, Kf y curva S-N.

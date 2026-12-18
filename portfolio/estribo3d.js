@@ -33,7 +33,7 @@ function init() {
   const pivot = new THREE.Group(); scene.add(pivot);
 
   // Aluminio mecanizado
-  const alu = new THREE.MeshPhysicalMaterial({ color: 0xd3d6d9, metalness: 1, roughness: 0.27, clearcoat: 0.3, clearcoatRoughness: 0.4 });
+  const alu = new THREE.MeshPhysicalMaterial({ color: 0xd3d6d9, metalness: 1, roughness: 0.27, clearcoat: 0.3, clearcoatRoughness: 0.4, side: THREE.DoubleSide });
   const wire = new THREE.MeshBasicMaterial({ color: 0xc9a96e, wireframe: true, transparent: true, opacity: 0 });
 
   const model = buildPeg(alu, wire);
@@ -46,10 +46,17 @@ function init() {
       const obj = g.scene;
       const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
       obj.position.sub(c);
-      const s = 1.9 / Math.max(size.x, size.y, size.z);
+      const s = 2.3 / Math.max(size.x, size.y, size.z);
       const holder = new THREE.Group(); holder.add(obj); holder.scale.setScalar(s);
-      obj.traverse(o => { if (o.isMesh) o.material = alu; });
-      pivot.remove(model.group); pivot.add(holder); model.group = holder; model.wire = null;
+      const wires = [];
+      const meshes = []; obj.traverse(o => { if (o.isMesh) meshes.push(o); });
+      meshes.forEach(o => {
+        o.material = alu;
+        o.geometry.computeVertexNormals && !o.geometry.attributes.normal && o.geometry.computeVertexNormals();
+        const w = new THREE.Mesh(o.geometry, wire.clone()); w.material.opacity = 0;
+        o.add(w); wires.push(w);
+      });
+      pivot.remove(model.group); pivot.add(holder); model.group = holder; model.wire = wires;
       const note = story.querySelector('.model-note'); if (note) note.remove();
     });
   }).catch(() => {});

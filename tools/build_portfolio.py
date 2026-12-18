@@ -227,7 +227,7 @@ STEPS = [
   ('menos peso', 'less weight',
    'que los estribos comerciales. El cálculo mostró que sobraba material y lo fui quitando paso a paso.', 'than the commercial footpegs. The calculation showed there was material to spare, so I removed it step by step.', 'right', 60),
   ('Fatiga, en Python', 'Fatigue, in Python',
-   'Un programa propio de cálculo a fatiga que después se convirtió en el <a href="../diseno-mecanico/calculo-ejes/">Ultimate Shaft Solver</a>.', 'My own fatigue program, which later became the <a href="../diseno-mecanico/calculo-ejes/">Ultimate Shaft Solver</a>.', 'left', None),
+   'Un programa propio: aluminio 6082-T6, Goodman para fatiga y Langer para la estática, con un concentrador Kf de 1,7 y la vida estimada con la curva S-N. Después se convirtió en el <a href="../diseno-mecanico/calculo-ejes/">Ultimate Shaft Solver</a>.', 'My own program: 6082-T6 aluminium, Goodman for fatigue and Langer for static yield, with a stress concentration factor Kf of 1.7 and life estimated from the S-N curve. It later became the <a href="../diseno-mecanico/calculo-ejes/">Ultimate Shaft Solver</a>.', 'left', None),
   ('Fabricado por el equipo', 'Made by the team',
    'Ahora el equipo los mecaniza en su propia CNC.', 'The team now machines them on its own CNC.', 'right', None),
 ]

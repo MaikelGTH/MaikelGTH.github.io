@@ -8,11 +8,13 @@ src, dst = sys.argv[1], sys.argv[2]
 if src.lower().endswith(('.step', '.stp')):
     import cascadio
     tmp = tempfile.mktemp(suffix='.glb')
-    cascadio.step_to_glb(src, tmp, 0.05, 0.3)   # tolerancias lineal (mm) y angular (rad)
+    tol_l = float(sys.argv[3]) if len(sys.argv) > 3 else 0.01
+    tol_a = float(sys.argv[4]) if len(sys.argv) > 4 else 0.12
+    cascadio.step_to_glb(src, tmp, tol_l, tol_a)   # tolerancias lineal (mm) y angular (rad)
     scene = trimesh.load(tmp)
 else:
     scene = trimesh.load(src)
-mesh = scene.dump(concatenate=True) if isinstance(scene, trimesh.Scene) else scene
+mesh = scene.to_geometry() if isinstance(scene, trimesh.Scene) else scene
 ext = mesh.extents
 if ext.max() > 20: mesh.apply_scale(0.001)        # mm -> m
 mesh.apply_translation(-mesh.bounds.mean(axis=0))
