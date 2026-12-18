@@ -157,3 +157,5 @@ video.clip, video.bg { pointer-events: none; user-select: none; -webkit-user-sel
 /* El estribo va delante: la palabra solo detrás */
 .story .word.front { display: none; }
 .story .word.back { color: rgba(236,230,218,.06); -webkit-text-stroke: 1px rgba(236,230,218,.18); }
+.story-step a.dl { display: inline-block; margin-top: .7em; font-family: var(--sans); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; padding: .5em .9em; border: 1px solid #c9a96e; text-decoration: none; }
+.story-step a.dl:hover { background: #c9a96e; color: #141615; }
