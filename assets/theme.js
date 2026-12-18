@@ -1,9 +1,9 @@
-/* Tema oscuro (por defecto) / claro. Se carga en <head> para evitar el parpadeo.
+/* Tema claro blueprint (por defecto) / oscuro. Se carga en <head> para evitar el parpadeo.
    El botón de la cabecera lo cambia y se recuerda. */
 (function () {
-  var KEY = 'tema-v2';
+  var KEY = 'tema-v3';
   function guardado() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function actual() { return guardado() || 'dark'; }
+  function actual() { return guardado() || 'light'; }
   function aplicar(t) {
     document.documentElement.setAttribute('data-theme', t);
     var b = document.querySelector('.theme-btn');
