@@ -199,3 +199,11 @@ body.home { overflow-x: clip; }
 .fcard:not(.more) .t, .fcard:not(.more) .num { color: #fff; }
 .fcard:not(.more) .s { color: #d6d6d0; }
 .fcard .num { background: var(--ac); color: var(--on-ac) !important; }
+
+.statement.bp .w { opacity: .18; }
+.contact.bp { padding-top: 20vh; padding-bottom: 16vh; }
+.contact.bp h2 a { color: var(--ink); }
+.bp .cta .big { background: var(--ac); color: var(--on-ac) !important; }
+.bp .cta .small { color: var(--mu) !important; }
+.bp .cta .small:hover { color: var(--ink) !important; }
+.block.bpwrap + .block.bpwrap { border-top: 1px solid var(--ln); }

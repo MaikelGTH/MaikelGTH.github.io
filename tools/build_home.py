@@ -195,7 +195,7 @@ page = f'''<!doctype html>
     </div>
   </section>
 
-  <section class="statement"><p class="words l-es">{words(STATEMENT[0])}</p><p class="words l-en">{words(STATEMENT[1])}</p></section>
+  <section class="statement bp"><p class="words l-es">{words(STATEMENT[0])}</p><p class="words l-en">{words(STATEMENT[1])}</p></section>
 
   <section class="stats bp">
     <div><b data-count="12">0</b><span>{L('proyectos en el portfolio', 'projects in the portfolio')}</span></div>
@@ -224,7 +224,7 @@ page = f'''<!doctype html>
       <ul class="courses">{courses()}</ul>
     </section>
 
-    <section class="block" id="representacion">
+    <section class="block bp bpwrap" id="representacion">
       <div class="sec-head reveal"><span class="kicker">03</span><h2>{L('Representación universitaria', 'University representation')}</h2></div>
       <ul class="courses">
         <li class="reveal"><span class="when">{L('2023 – actualidad', '2023 – present')}</span><strong>{L('Delegado de clase y de titulación', 'Class and degree representative')}</strong><span class="org">{L('Grado en Ingeniería Mecánica · UPM', 'Mechanical Engineering degree · UPM')}</span></li>
@@ -259,7 +259,7 @@ page = f'''<!doctype html>
   </section>
 
   <div class="main2">
-    <section class="contact" id="contacto">
+    <section class="contact bp bpwrap" id="contacto">
       <p class="kicker">{L('Contacto', 'Contact')}</p>
       <h2><a href="mailto:contacto@miguelangelserranogarcia.com">contacto@miguelangelserranogarcia.com</a></h2>
       <div class="cta">

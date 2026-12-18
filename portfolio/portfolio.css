@@ -261,3 +261,17 @@ video.clip, video.bg { pointer-events: none; user-select: none; -webkit-user-sel
 [data-theme="light"] body.tech .page-head h1 { color: #ffffff; }
 [data-theme="light"] body.tech .page-head .lead { color: #dbe5f2; }
 [data-theme="light"] body.tech .page-head .eyebrow { color: #9fc3f0; }
+
+/* Claro: el azul de plano es la base; frase, índice y marquesinas también en azul */
+[data-theme="light"] body.tech { background: #102c5c; }
+[data-theme="light"] body.tech .statement, [data-theme="light"] body.tech .index, [data-theme="light"] body.tech .marquee {
+  background-color: #163468; color: #f2f6fb; border-top: 0;
+  background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px; }
+[data-theme="light"] body.tech .statement .w { opacity: .18; }
+[data-theme="light"] body.tech .index-head h2 { color: #fff; }
+[data-theme="light"] body.tech .index-head .when { color: #9fc3f0; }
+[data-theme="light"] body.tech .card .num { background: #9fc3f0; color: #0f2a55; }
+[data-theme="light"] body.tech .marquee .track { -webkit-text-stroke: 1px rgba(255,255,255,.4); color: transparent; }
+[data-theme="light"] body.tech .proj:not(.azul) { background-color: #f5f5f2; }

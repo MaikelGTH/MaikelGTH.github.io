@@ -316,7 +316,7 @@ def project(p):
     else:
         es_body, en_body = body(p['es']), body(p['en'])
     return (story_html() if p.get('story') else '') + f'''
-<section class="proj{' has-bg' if bg else ''}{' no-rails' if not vert else ''}{' azul' if PROJECTS.index(p) % 2 else ''}" id="{p['id']}">
+<section class="proj{' has-bg' if bg else ''}{' no-rails' if not vert else ''}{'' if PROJECTS.index(p) % 3 == 2 else ' azul'}" id="{p['id']}">
   {bgv}
   <div class="proj-grid">
     <aside class="rail left">{''.join(rails['left'])}</aside>
