@@ -4,14 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Miguel Ángel Serrano García · Ingeniería Mecánica</title>
-  <meta name="description" content="Miguel Ángel Serrano García, estudiante de Ingeniería Mecánica en la UPM. Desarrollo de motores de combustión: sistemas de admisión, CFD, simulación 1D y fabricación. Busca prácticas desde febrero de 2027.">
+  <meta name="description" content="Miguel Ángel Serrano García, estudiante de Ingeniería Mecánica en la UPM. Portfolio de proyectos: motores de competición, admisión, CAD, CFD, fabricación y pista. Busca prácticas desde febrero de 2027.">
   <link rel="canonical" href="https://miguelangelserranogarcia.com/">
   <meta property="og:title" content="Miguel Ángel Serrano García · Ingeniería Mecánica">
-  <meta property="og:description" content="Desarrollo de motores de combustión: sistemas de admisión, CFD, simulación 1D y fabricación.">
+  <meta property="og:description" content="Portfolio: motores de competición, admisión, CAD, CFD, fabricación y pista.">
   <meta property="og:url" content="https://miguelangelserranogarcia.com/">
   <meta property="og:type" content="profile">
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/theme.js"></script>
+  <meta property="og:image" content="https://miguelangelserranogarcia.com/assets/hero.jpg">
+  <link rel="stylesheet" href="assets/style.css?v=6bbdd5a7">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+  <link rel="stylesheet" href="assets/home.css?v=f127a870">
+  <script src="assets/theme.js?v=f73cdef7"></script>
+  <script src="assets/lang.js?v=f9694338"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -22,241 +26,154 @@
     "jobTitle": "Estudiante de Ingeniería Mecánica",
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universidad Politécnica de Madrid" },
     "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
-    "knowsAbout": ["Motores de combustión interna", "Sistemas de admisión", "CFD", "Simulación 1D de motores", "Fabricación"],
+    "knowsAbout": ["Motores de combustión interna", "Sistemas de admisión", "CFD", "Simulación 1D de motores", "Fabricación", "CAD", "CAM"],
     "sameAs": ["https://www.linkedin.com/in/miguelangelserranogarcia", "https://github.com/MaikelGTH"]
   }
   </script>
-  <style>
-    .hero-band { border-bottom: 1px solid var(--line); }
-    .hero { padding: 3.2em 0 3.6em; text-align: center; }
-    .hero .eyebrow { margin-top: 1.4em; }
-    .monogram { display: inline-grid; place-items: center; width: 74px; height: 74px; border: 1px solid var(--gold); border-radius: 50%; font-family: var(--display); font-size: 1.55rem; font-style: italic; color: var(--gold); position: relative; }
-    .monogram::after { content: ""; position: absolute; inset: 4px; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: 50%; }
-    .hero h1 { margin: .25em auto .35em; font-size: clamp(2.6rem, 7vw, 4.6rem); }
-    .hero .lead { margin: 0 auto; max-width: 640px; }
-    .rule { width: 120px; height: 7px; margin: 1.6em auto 0; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
-    .status { margin: 1.3em 0 0; font-family: var(--sans); font-size: .78rem; text-transform: uppercase; letter-spacing: .16em; color: var(--accent); }
-    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 1.8em; }
-    .btn { display: inline-block; padding: .75em 1.4em; border: 1px solid var(--fg); border-radius: 0; text-decoration: none; font-family: var(--sans); font-size: .74rem; font-weight: 500; text-transform: uppercase; letter-spacing: .16em; background: transparent; transition: background .2s, color .2s; }
-    .btn:hover { background: var(--fg); color: var(--bg); }
-    .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-    .btn.primary:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
-
-    section.block { margin-top: 3em; }
-    section.block > h2 { margin-top: 0; }
-    .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
-
-    /* Línea de tiempo */
-    .tl { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--gold); }
-    .tl > li { position: relative; padding: 0 0 1.6em 1.3em; }
-    .tl > li { padding-left: 1.6em !important; }
-    .tl > li::before { content: ""; position: absolute; left: -5px; top: .55em; width: 9px; height: 9px; transform: rotate(45deg); background: var(--bg); border: 1px solid var(--gold); }
-    .tl > li:last-child { padding-bottom: 0; }
-    .tl .when { font-family: var(--sans); font-size: .72rem; text-transform: uppercase; letter-spacing: .16em; color: var(--gold); }
-    .tl h3 { margin: .1em 0 0; font-size: 1.45rem; font-weight: 600; }
-    .tl .org { color: var(--muted); font-style: italic; font-size: 1.05rem; margin: 0 0 .5em; }
-    .tl ul { margin: .3em 0 0; padding-left: 1.1em; }
-    .tl li li { margin: .2em 0; }
-
-    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 2px; padding: 24px; min-width: 0; }
-    .panel h3 { margin: 0 0 .4em; font-size: 1.4rem; }
-    .panel ul { margin: 0; padding-left: 1.1em; }
-    .panel li { margin: .35em 0; }
-    .panel .note { color: var(--muted); font-size: 1rem; font-style: italic; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chips span { font-family: var(--sans); font-size: .76rem; letter-spacing: .06em; padding: .35em .8em; border: 1px solid var(--line); border-radius: 0; background: var(--surface); }
-
-    .card .meta { font-family: var(--sans); font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin-top: .9em; }
-  </style>
 </head>
-<body>
+<body class="home">
   <header class="site">
     <div class="wrap">
       <a class="brand" href="./">Miguel Ángel Serrano García</a>
       <nav>
         <a href="portfolio/">Portfolio</a>
-        <a href="diseno-mecanico/">Diseño mecánico</a>
-        <a href="motores-termicos/">Motores térmicos</a>
+        <a href="#experiencia"><span class="l-es">Experiencia</span><span class="l-en">Experience</span></a>
+        <a href="#herramientas"><span class="l-es">Herramientas</span><span class="l-en">Tools</span></a>
+        <a href="#contacto"><span class="l-es">Contacto</span><span class="l-en">Contact</span></a>
       </nav>
     </div>
   </header>
 
-  <div class="hero-band">
-    <div class="wrap">
-    <section class="hero">
-      <span class="monogram" aria-hidden="true">MS</span>
-      <p class="eyebrow">Ingeniería Mecánica · Universidad Politécnica de Madrid</p>
-      <h1>Miguel Ángel Serrano García</h1>
-      <p class="lead">Estudiante de Ingeniería Mecánica, especialidad en motores y vibraciones. Trabajo en el desarrollo de motores de combustión, sobre todo en sistemas de admisión: desde el diseño y la simulación CFD y 1D hasta la fabricación y el banco de potencia.</p>
-      <div class="rule" aria-hidden="true"></div>
-      <p class="status">Busco prácticas de ingeniería a partir de febrero de 2027 · Madrid</p>
-      <div class="links">
-        <a class="btn primary" href="https://www.linkedin.com/in/miguelangelserranogarcia" rel="me">LinkedIn</a>
-        <a class="btn" href="https://github.com/MaikelGTH" rel="me">GitHub</a>
-        <a class="btn" href="#contacto">Contacto</a>
-        <a class="btn" href="portfolio/">Portfolio</a>
-        <a class="btn" href="#proyectos">Proyectos y simuladores</a>
+  <section class="hero" aria-label="Inicio">
+    <video class="hero-bg" src="assets/hero.mp4?v=2559ae10" poster="assets/hero.jpg" autoplay muted loop playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    <div class="hero-in">
+      <p class="eyebrow"><span class="l-es">Ingeniería Mecánica · UPM · Motores y vibraciones</span><span class="l-en">Mechanical Engineering · UPM · Engines and vibrations</span></p>
+      <h1><span class="line">Miguel Ángel</span><span class="line">Serrano García</span></h1>
+      <p class="lead"><span class="l-es">Motores de competición, del CFD al taller y a la pista.</span><span class="l-en">Racing engines, from CFD to the workshop and the track.</span></p>
+      <div class="cta">
+        <a class="big" href="portfolio/"><span class="l-es">Ver portfolio</span><span class="l-en">View portfolio</span> <span>→</span></a>
+        <a class="small" href="#experiencia"><span class="l-es">Experiencia</span><span class="l-en">Experience</span></a>
+        <a class="small" href="#herramientas"><span class="l-es">Herramientas</span><span class="l-en">Tools</span></a>
+        <a class="small" href="#contacto"><span class="l-es">Contacto</span><span class="l-en">Contact</span></a>
       </div>
-    </section>
+      <p class="status"><i></i><span class="l-es">Busco prácticas de ingeniería desde febrero de 2027 · Madrid</span><span class="l-en">Looking for an engineering internship from February 2027 · Madrid</span></p>
     </div>
-  </div>
+    <p class="hint"><span class="l-es">Baja</span><span class="l-en">Scroll</span></p>
+  </section>
 
-  <main class="wrap">
+  <section class="statement"><p class="words l-es"><span class="w">Desarrollo</span> <span class="w">motores</span> <span class="w">de</span> <span class="w">competición.</span> <span class="w">Me</span> <span class="w">gusta</span> <span class="w">llevar</span> <span class="w">cada</span> <span class="w">pieza</span> <span class="w">de</span> <span class="w">la</span> <span class="w">simulación</span> <span class="w">al</span> <span class="w">taller</span> <span class="w">y</span> <span class="w">del</span> <span class="w">taller</span> <span class="w">a</span> <span class="w">la</span> <span class="w">pista.</span></p><p class="words l-en"><span class="w">I</span> <span class="w">develop</span> <span class="w">racing</span> <span class="w">engines.</span> <span class="w">I</span> <span class="w">like</span> <span class="w">taking</span> <span class="w">each</span> <span class="w">part</span> <span class="w">from</span> <span class="w">simulation</span> <span class="w">to</span> <span class="w">the</span> <span class="w">workshop</span> <span class="w">and</span> <span class="w">from</span> <span class="w">the</span> <span class="w">workshop</span> <span class="w">to</span> <span class="w">the</span> <span class="w">track.</span></p></section>
 
+  <section class="hscroll" id="portfolio" aria-label="Portfolio">
+    <div class="sticky">
+      <div class="hs-head"><span class="kicker">Portfolio</span><h2><span class="l-es">Proyectos destacados</span><span class="l-en">Featured projects</span></h2><a href="portfolio/"><span class="l-es">Todos los proyectos →</span><span class="l-en">All projects →</span></a></div>
+      <div class="track"><a class="fcard" href="portfolio/#estribo-3d">
+  <video class="clip" data-src="portfolio/video/bg-estribo.mp4" poster="portfolio/video/bg-estribo.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+  <span class="num">01</span>
+  <span class="meta"><span class="t"><span class="l-es">Estribos de aluminio mecanizado</span><span class="l-en">Machined aluminium footpegs</span></span><span class="s"><span class="l-es">Diseño, fatiga y CNC · 3D interactivo</span><span class="l-en">Design, fatigue and CNC · interactive 3D</span></span></span>
+</a><a class="fcard" href="portfolio/#motor-ktm">
+  <video class="clip" data-src="portfolio/video/bg-motor-ktm.mp4" poster="portfolio/video/bg-motor-ktm.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+  <span class="num">02</span>
+  <span class="meta"><span class="t"><span class="l-es">Motor de competición KTM</span><span class="l-en">KTM racing engine</span></span><span class="s"><span class="l-es">Reparación, diagnóstico y mantenimiento</span><span class="l-en">Repair, diagnosis and maintenance</span></span></span>
+</a><a class="fcard" href="portfolio/#cam">
+  <video class="clip" data-src="portfolio/video/bg-cam.mp4" poster="portfolio/video/bg-cam.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+  <span class="num">03</span>
+  <span class="meta"><span class="t"><span class="l-es">Del CAD al CNC</span><span class="l-en">From CAD to CNC</span></span><span class="s"><span class="l-es">CAM en Fusion 360 y código Fagor</span><span class="l-en">Fusion 360 CAM and Fagor code</span></span></span>
+</a><a class="fcard" href="portfolio/#rodadas">
+  <video class="clip" data-src="portfolio/video/bg-rodadas.mp4" poster="portfolio/video/bg-rodadas.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+  <span class="num">04</span>
+  <span class="meta"><span class="t"><span class="l-es">Rodadas y pruebas en pista</span><span class="l-en">Track days and testing</span></span><span class="s"><span class="l-es">UPM MotoStudent Petrol</span><span class="l-en">UPM MotoStudent Petrol</span></span></span>
+</a><a class="fcard" href="portfolio/#coche-rc">
+  <video class="clip" data-src="portfolio/video/bg-coche-rc.mp4" poster="portfolio/video/bg-coche-rc.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+  <span class="num">05</span>
+  <span class="meta"><span class="t"><span class="l-es">Coche RC de UPM Racing</span><span class="l-en">UPM Racing RC car</span></span><span class="s"><span class="l-es">Juntas cardan, FEA y electrónica</span><span class="l-en">Universal joints, FEA and electronics</span></span></span>
+</a><a class="fcard" href="portfolio/#kart">
+  <video class="clip" data-src="portfolio/video/bg-kart.mp4" poster="portfolio/video/bg-kart.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+  <span class="num">06</span>
+  <span class="meta"><span class="t"><span class="l-es">Restauración de un kart</span><span class="l-en">Kart restoration</span></span><span class="s"><span class="l-es">Taller, soldadura y CAD</span><span class="l-en">Workshop, welding and CAD</span></span></span>
+</a><a class="fcard" href="portfolio/#fotoelasticidad">
+  <video class="clip" data-src="portfolio/video/bg-fotoelasticidad.mp4" poster="portfolio/video/bg-fotoelasticidad.jpg" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+  <span class="num">07</span>
+  <span class="meta"><span class="t"><span class="l-es">Fotoelasticidad</span><span class="l-en">Photoelasticity</span></span><span class="s"><span class="l-es">Concentración de tensiones a la vista</span><span class="l-en">Stress concentration you can see</span></span></span>
+</a><a class="fcard more" href="portfolio/"><span class="meta"><span class="t"><span class="l-es">Ver los 12 proyectos</span><span class="l-en">See all 12 projects</span></span><span class="arrow">→</span></span></a></div>
+      <div class="bar"><i></i></div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div><b data-count="12">0</b><span><span class="l-es">proyectos en el portfolio</span><span class="l-en">projects in the portfolio</span></span></div>
+    <div><b><em>−</em><i data-count="60">0</i><em>%</em></b><span><span class="l-es">de peso en el estribo frente al comercial</span><span class="l-en">footpeg weight against the commercial one</span></span></div>
+    <div><b data-count="2">0</b><span><span class="l-es">equipos de competición</span><span class="l-en">racing teams</span></span></div>
+    <div><b>C1</b><span><span class="l-es">inglés · IELTS 7.0</span><span class="l-en">English · IELTS 7.0</span></span></div>
+  </section>
+
+  <main>
     <section class="block" id="experiencia">
-      <h2>Experiencia</h2>
-      <ul class="tl">
-        <li>
-          <span class="when">oct 2025 – actualidad</span>
-          <h3>Desarrollo de powertrain · Sistemas de admisión</h3>
-          <p class="org">UPM MotoStudent Petrol</p>
-          <p>Adaptación de un motor KTM de motocross a un prototipo de competición en circuito, desde el análisis y el CAD hasta la fabricación.</p>
-          <ul>
-            <li>Sistema de admisión: <i>packaging</i>, arquitectura de flujo y conjuntos: conductos <i>ram-air</i>, caja de aire, trompetas y mecanismo de geometría variable para mejorar el rendimiento volumétrico en todo el rango de régimen.</li>
-            <li>Diseño en 3DEXPERIENCE, CFD en STAR-CCM+ y simulación 1D del motor completo.</li>
-            <li>Herramientas propias en Python y MATLAB para predecir parámetros del mapa motor y acelerar las iteraciones de diseño.</li>
-            <li>Apoyo en la fabricación de los colectores de escape, el depósito y el circuito de venteo de combustible.</li>
-            <li>Coordinación de interfaces entre áreas para que cada componente encaje y funcione en banco y en pista.</li>
-          </ul>
-        </li>
-        <li>
-          <span class="when">feb 2025 – actualidad</span>
-          <h3>Comisario de pista con licencia FIA</h3>
-          <p class="org">Circuito de Madrid Jarama – RACE</p>
-          <ul>
-            <li>Banderas, intervención en incidentes (accidentes, salidas de pista, incendios) y control del pit-lane.</li>
-            <li>Apoyo a dirección de carrera: conteo de vueltas, control de entrada a boxes y sanciones.</li>
-            <li>Comisario en el Gran Premio de Fórmula 1 en el MADRING (F1, F2 y F3).</li>
-          </ul>
-        </li>
-        <li>
-          <span class="when">oct 2024 – ago 2025</span>
-          <h3>Formula Student Academy</h3>
-          <p class="org">UPM Racing</p>
-          <ul>
-            <li>Diseño CAD y validación por elementos finitos de componentes de suspensión.</li>
-            <li>Disposición de la transmisión trasera, con junta cardan para transmitir par al eje con desalineación angular.</li>
-            <li>Integración electrónica del control del prototipo con microcontroladores.</li>
-            <li>Prototipado por impresión 3D, fabricación, montaje y pruebas; defensa del diseño ante ingenieros de la industria.</li>
-          </ul>
-        </li>
-      </ul>
+      <div class="sec-head reveal"><span class="kicker">01</span><h2><span class="l-es">Experiencia</span><span class="l-en">Experience</span></h2></div>
+      <ul class="tl"><li class="reveal">
+  <span class="when"><span class="l-es">oct 2025 – actualidad</span><span class="l-en">Oct 2025 – present</span></span>
+  <h3><span class="l-es">Desarrollo de powertrain · Sistemas de admisión</span><span class="l-en">Powertrain development · Intake systems</span></h3>
+  <p class="org"><span class="l-es">UPM MotoStudent Petrol</span><span class="l-en">UPM MotoStudent Petrol</span></p>
+  <div class="l-es"><p>Adaptación de un motor KTM 250 SX-F de motocross a un prototipo de competición en circuito, desde el concepto y el CAD hasta la fabricación y las pruebas.</p><ul><li>Sistema de admisión: conducto ram air con difusor integrado en la caja de aire, volumen de la caja y comportamiento Helmholtz, y trompetas de longitud variable para mejorar el rendimiento volumétrico en todo el rango de régimen.</li><li>Diseño en 3DEXPERIENCE, CFD en STAR-CCM+ y simulación 1D de dinámica de gases.</li><li>Herramientas propias en Python y MATLAB para predecir parámetros del mapa motor.</li><li>Diseño de piezas de aluminio mecanizado, como los <a href="portfolio/#estribo-3d">estribos</a> dimensionados a flexión y a impacto.</li><li>Apoyo en la fabricación del escape y coordinación de interfaces con el resto del equipo.</li></ul></div><div class="l-en"><p>Adapting a KTM 250 SX-F motocross engine into a circuit racing prototype, from concept and CAD to manufacturing and testing.</p><ul><li>Intake system: ram air inlet with a diffuser blended into the airbox, airbox volume and Helmholtz behaviour, and variable length trumpets to raise volumetric efficiency across the rev range.</li><li>Design in 3DEXPERIENCE, CFD in STAR-CCM+ and 1D gas dynamics simulation.</li><li>My own Python and MATLAB tools to predict engine map parameters.</li><li>Machined aluminium parts, such as the <a href="portfolio/#estribo-3d">footpegs</a> sized for bending and crash loads.</li><li>Support in manufacturing the exhaust and coordination of interfaces with the rest of the team.</li></ul></div>
+</li><li class="reveal">
+  <span class="when"><span class="l-es">feb 2025 – actualidad</span><span class="l-en">Feb 2025 – present</span></span>
+  <h3><span class="l-es">Comisario de pista con licencia FIA</span><span class="l-en">FIA licensed track marshal</span></h3>
+  <p class="org"><span class="l-es">Circuito de Madrid Jarama – RACE</span><span class="l-en">Circuito de Madrid Jarama – RACE</span></p>
+  <div class="l-es"><ul><li>Banderas, intervención en incidentes (accidentes, salidas de pista e incendios) y control del pit lane.</li><li>Apoyo a dirección de carrera: conteo de vueltas, entrada a boxes y sanciones.</li><li>Comisario en el Gran Premio de Fórmula 1 en el MADRING (F1, F2 y F3).</li></ul></div><div class="l-en"><ul><li>Flag marshalling, incident intervention (crashes, run offs and fires) and pit lane control.</li><li>Race control support: lap counting, pit entry and penalties.</li><li>Marshal at the Formula 1 Grand Prix at MADRING (F1, F2 and F3).</li></ul></div>
+</li><li class="reveal">
+  <span class="when"><span class="l-es">oct 2024 – ago 2025</span><span class="l-en">Oct 2024 – Aug 2025</span></span>
+  <h3><span class="l-es">Formula Student Academy</span><span class="l-en">Formula Student Academy</span></h3>
+  <p class="org"><span class="l-es">UPM Racing</span><span class="l-en">UPM Racing</span></p>
+  <div class="l-es"><ul><li>Diseño en CAD y validación por elementos finitos de la suspensión.</li><li>Transmisión trasera con junta cardan para llevar el par al eje con desalineación angular.</li><li>Integración de la electrónica de control con microcontroladores.</li><li>Impresión 3D, fabricación, montaje y pruebas; defensa del diseño ante ingenieros de la industria.</li></ul></div><div class="l-en"><ul><li>CAD design and finite element validation of the suspension.</li><li>Rear drivetrain with a universal joint carrying torque to the axle under angular misalignment.</li><li>Integration of the microcontroller based control electronics.</li><li>3D printing, manufacturing, assembly and testing; design defended in front of engineers from industry.</li></ul></div>
+</li></ul>
     </section>
 
-    <section class="block" id="proyectos">
-      <h2>Proyectos</h2>
-      <div class="grid">
-        <a class="card" href="motores-termicos/comparativa-mep-mec-hcci/">
-          <span class="tag">Simulador · Termodinámica</span>
-          <h3>MEP, MEC y HCCI</h3>
-          <p>Modelo 0D de ciclo cerrado que compara gasolina, diésel y autoignición homogénea, con encendido por Livengood-Wu y control de CA50 en lazo cerrado.</p>
-          <p class="meta">JavaScript · Python · MATLAB</p>
-        </a>
-        <a class="card" href="diseno-mecanico/junta-cardan/">
-          <span class="tag">Simulador · Cinemática 3D</span>
-          <h3>Doble junta cardan</h3>
-          <p>Fluctuación de velocidad en montajes Z, W y espaciales, y condición de homocinetismo.</p>
-          <p class="meta">JavaScript · MATLAB</p>
-        </a>
-        <a class="card" href="https://github.com/MaikelGTH/motor0d">
-          <span class="tag">Código abierto</span>
-          <h3>motor0d</h3>
-          <p>Repositorio del modelo de motores: código en Python y MATLAB, tests e informe técnico.</p>
-          <p class="meta">GitHub</p>
-        </a>
-        <a class="card" href="diseno-mecanico/calculo-ejes/">
-          <span class="tag">Calculadora · Fatiga</span>
-          <h3>Ultimate Shaft Solver</h3>
-          <p>Cálculo a fatiga de ejes y tornillos según Norton y Shigley: coeficientes de seguridad estático, Goodman y ASME, vida estimada y optimización de geometría. Usado para validar estribos en el equipo.</p>
-          <p class="meta">JavaScript · Python</p>
-        </a>
-        <div class="card">
-          <span class="tag">Taller · desde 2023</span>
-          <h3>Restauración de un kart de competición</h3>
-          <p>Kart de los años 2000: piezas fabricadas y adaptadas a medida, soldadura, ajuste de tolerancias y puesta a punto.</p>
-        </div>
-      </div>
+    <section class="block" id="herramientas">
+      <div class="sec-head reveal"><span class="kicker">02</span><h2><span class="l-es">Herramientas y simuladores</span><span class="l-en">Tools and simulators</span></h2></div>
+      <p class="intro reveal"><span class="l-es">Programas que he escrito para entender mejor lo que diseño. Se usan desde el navegador.</span><span class="l-en">Programs I wrote to understand what I design. They run in the browser.</span></p>
+      <div class="tgrid"><a class="tcard reveal" href="motores-termicos/comparativa-mep-mec-hcci/"><span class="tag"><span class="l-es">Simulador · Termodinámica</span><span class="l-en">Simulator · Thermodynamics</span></span><h3><span class="l-es">MEP, MEC y HCCI</span><span class="l-en">SI, CI and HCCI</span></h3><p><span class="l-es">Modelo 0D de ciclo cerrado que compara gasolina, diésel y autoignición homogénea.</span><span class="l-en">Closed cycle 0D model comparing petrol, diesel and homogeneous autoignition.</span></p><span class="go">→</span></a><a class="tcard reveal" href="diseno-mecanico/junta-cardan/"><span class="tag"><span class="l-es">Simulador · Cinemática</span><span class="l-en">Simulator · Kinematics</span></span><h3><span class="l-es">Doble junta cardan</span><span class="l-en">Double universal joint</span></h3><p><span class="l-es">Fluctuación de velocidad en montajes Z, W y espaciales.</span><span class="l-en">Speed fluctuation in Z, W and spatial layouts.</span></p><span class="go">→</span></a><a class="tcard reveal" href="diseno-mecanico/calculo-ejes/"><span class="tag"><span class="l-es">Calculadora · Fatiga</span><span class="l-en">Calculator · Fatigue</span></span><h3><span class="l-es">Ultimate Shaft Solver</span><span class="l-en">Ultimate Shaft Solver</span></h3><p><span class="l-es">Fatiga de ejes y tornillos (Norton y Shigley): Goodman, ASME, vida y optimización.</span><span class="l-en">Fatigue of shafts and bolts (Norton and Shigley): Goodman, ASME, life and optimisation.</span></p><span class="go">→</span></a><a class="tcard reveal" href="https://github.com/MaikelGTH/motor0d"><span class="tag"><span class="l-es">Código abierto</span><span class="l-en">Open source</span></span><h3><span class="l-es">motor0d</span><span class="l-en">motor0d</span></h3><p><span class="l-es">El modelo de motores en Python y MATLAB, con tests e informe.</span><span class="l-en">The engine model in Python and MATLAB, with tests and a report.</span></p><span class="go">→</span></a></div>
     </section>
 
     <section class="block" id="formacion">
-      <h2>Formación</h2>
-      <div class="two">
-        <div class="panel">
-          <h3>Grado en Ingeniería Mecánica</h3>
-          <p>Universidad Politécnica de Madrid · 2023 – 2027</p>
-          <p class="note">Especialidad en motores y vibraciones: diseño mecánico, análisis estructural, termodinámica, mecánica de fluidos y dinámica de máquinas.</p>
-        </div>
-        <div class="panel">
-          <h3>Flow Phenomena in Turbomachinery Blade Channels</h3>
-          <p>Technische Universität Wien · Programa ATHENS · calificación A</p>
-          <p class="note">Simulación CFD y modelos de turbulencia aplicados a álabes de turbina.</p>
-        </div>
+      <div class="sec-head reveal"><span class="kicker">03</span><h2><span class="l-es">Formación y cursos</span><span class="l-en">Education and courses</span></h2></div>
+      <div class="edu reveal">
+        <h3><span class="l-es">Grado en Ingeniería Mecánica</span><span class="l-en">BSc Mechanical Engineering</span></h3>
+        <p>Universidad Politécnica de Madrid · 2023 – 2027</p>
+        <p class="note"><span class="l-es">Especialidad en motores y vibraciones: diseño mecánico, análisis estructural, termodinámica, mecánica de fluidos y dinámica de máquinas.</span><span class="l-en">Specialising in engines and vibrations: mechanical design, structural analysis, thermodynamics, fluid mechanics and machine dynamics.</span></p>
       </div>
+      <ul class="courses"><li class="reveal"><span class="when"><span class="l-es">nov 2026</span><span class="l-en">Nov 2026</span></span><strong>Structural Vibrations and Vibration Control Devices</strong><span class="org"><span class="l-es">École des Ponts ParisTech · programa ATHENS</span><span class="l-en">École des Ponts ParisTech · ATHENS programme</span></span></li><li class="reveal"><span class="when"><span class="l-es">nov 2026</span><span class="l-en">Nov 2026</span></span><strong>Reto Ingenio: PRL en tuneladoras</strong><span class="org"><span class="l-es">Acciona e IRSST · ETSIDI, equipo de 3</span><span class="l-en">Acciona and IRSST · ETSIDI, team of 3</span></span></li><li class="reveal"><span class="when"><span class="l-es">mar 2026</span><span class="l-en">Mar 2026</span></span><strong>Flow Phenomena in Turbomachinery Blade Channels</strong><span class="org"><span class="l-es">TU Wien · programa ATHENS · calificación A</span><span class="l-en">TU Wien · ATHENS programme · grade A</span></span></li><li class="reveal"><span class="when"><span class="l-es">sep 2026</span><span class="l-en">Sep 2026</span></span><strong>Trabajo en equipo</strong><span class="org"><span class="l-es">Centro de Liderazgo y Tecnología UPM</span><span class="l-en">UPM Leadership and Technology Centre</span></span></li><li class="reveal"><span class="when"><span class="l-es">2024 – 2025</span><span class="l-en">2024 – 2025</span></span><strong>Technical knowledge in motorsport (básico y avanzado)</strong><span class="org"><span class="l-es">Lebalap Racing Performance</span><span class="l-en">Lebalap Racing Performance</span></span></li><li class="reveal"><span class="when"><span class="l-es">jul 2024</span><span class="l-en">Jul 2024</span></span><strong>Mecánica básica de motocicletas</strong><span class="org"><span class="l-es">EMA Competición</span><span class="l-en">EMA Competición</span></span></li></ul>
     </section>
 
     <section class="block" id="representacion">
-      <h2>Representación universitaria</h2>
-      <ul class="tl">
-        <li>
-          <span class="when">2023 – actualidad</span>
-          <h3>Delegado de clase y de titulación</h3>
-          <p class="org">Grado en Ingeniería Mecánica · UPM</p>
-          <p>Delegado de curso desde primero y representante de toda la titulación ante la Escuela.</p>
-        </li>
-        <li>
-          <span class="when">2025 – 2026</span>
-          <h3>Miembro del Consejo de Departamento</h3>
-          <p class="org">Departamento de Ingeniería Mecánica, Química y Diseño Industrial · UPM</p>
-        </li>
-        <li>
-          <span class="when">marzo 2026</span>
-          <h3>Representante de la UPM en la feria AULA</h3>
-          <p class="org">IFEMA, Madrid · seleccionado por el Rectorado</p>
-        </li>
+      <div class="sec-head reveal"><span class="kicker">04</span><h2><span class="l-es">Representación universitaria</span><span class="l-en">University representation</span></h2></div>
+      <ul class="courses">
+        <li class="reveal"><span class="when"><span class="l-es">2023 – actualidad</span><span class="l-en">2023 – present</span></span><strong><span class="l-es">Delegado de clase y de titulación</span><span class="l-en">Class and degree representative</span></strong><span class="org"><span class="l-es">Grado en Ingeniería Mecánica · UPM</span><span class="l-en">Mechanical Engineering degree · UPM</span></span></li>
+        <li class="reveal"><span class="when">2025 – 2026</span><strong><span class="l-es">Consejo de Departamento</span><span class="l-en">Department Council</span></strong><span class="org"><span class="l-es">Ingeniería Mecánica, Química y Diseño Industrial · UPM</span><span class="l-en">Mechanical, Chemical and Industrial Design Engineering · UPM</span></span></li>
+        <li class="reveal"><span class="when"><span class="l-es">marzo 2026</span><span class="l-en">March 2026</span></span><strong><span class="l-es">Representante de la UPM en la feria AULA</span><span class="l-en">UPM representative at the AULA fair</span></strong><span class="org"><span class="l-es">IFEMA · seleccionado por el Rectorado</span><span class="l-en">IFEMA · selected by the Rectorate</span></span></li>
       </ul>
     </section>
 
     <section class="block" id="competencias">
-      <h2>Competencias</h2>
-      <div class="two">
-        <div class="panel">
-          <h3>Herramientas</h3>
-          <div class="chips">
-            <span>3DEXPERIENCE</span><span>STAR-CCM+</span><span>Ansys</span><span>Simulación 1D de motores</span><span>Python</span><span>MATLAB</span><span>AutoCAD</span><span>Impresión 3D</span>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>Idiomas</h3>
-          <ul>
-            <li>Español: nativo</li>
-            <li>Inglés: C1 (IELTS Academic 7.0)</li>
-          </ul>
-        </div>
-      </div>
-      <div class="panel" style="margin-top:16px">
-        <h3>Certificaciones y cursos</h3>
-        <ul>
-          <li>Licencia FIA de comisario de ruta · Real Federación Española de Automovilismo</li>
-          <li>Technical knowledge in motorsport y Advanced technical knowledge in motorsport · Lebalap Racing Performance</li>
-          <li>Mecánica básica de motocicletas · EMA Competición</li>
-          <li>Trabajo en equipo · Centro de Liderazgo y Tecnología UPM</li>
-        </ul>
+      <div class="sec-head reveal"><span class="kicker">05</span><h2><span class="l-es">Competencias</span><span class="l-en">Skills</span></h2></div>
+      <div class="skills reveal">
+        <div><h3><span class="l-es">Diseño y cálculo</span><span class="l-en">Design and analysis</span></h3><p>3DEXPERIENCE · Fusion 360 · Inventor · AutoCAD · Ansys · STAR-CCM+ · <span class="l-es">simulación 1D de motores</span><span class="l-en">1D engine simulation</span></p></div>
+        <div><h3><span class="l-es">Programación</span><span class="l-en">Programming</span></h3><p>Python · MATLAB · JavaScript · <span class="l-es">código G (Fagor)</span><span class="l-en">G code (Fagor)</span> · Arduino</p></div>
+        <div><h3><span class="l-es">Fabricación</span><span class="l-en">Manufacturing</span></h3><p><span class="l-es">CAM y CNC · soldadura MIG · impresión 3D · fibra de carbono · taller</span><span class="l-en">CAM and CNC · MIG welding · 3D printing · carbon fibre · workshop</span></p></div>
+        <div><h3><span class="l-es">Idiomas</span><span class="l-en">Languages</span></h3><p><span class="l-es">Español nativo · Inglés C1 (IELTS Academic 7.0)</span><span class="l-en">Spanish native · English C1 (IELTS Academic 7.0)</span></p></div>
       </div>
     </section>
 
-    <section class="block" id="contacto">
-      <h2>Contacto</h2>
-      <p>Escríbeme a <a href="mailto:contacto@miguelangelserranogarcia.com">contacto@miguelangelserranogarcia.com</a> o por LinkedIn.</p>
-      <div class="links">
-        <a class="btn primary" href="mailto:contacto@miguelangelserranogarcia.com">Correo</a>
-        <a class="btn" href="https://www.linkedin.com/in/miguelangelserranogarcia">LinkedIn</a>
-        <a class="btn" href="https://github.com/MaikelGTH">GitHub</a>
+    <section class="contact" id="contacto">
+      <p class="kicker"><span class="l-es">Contacto</span><span class="l-en">Contact</span></p>
+      <h2><a href="mailto:contacto@miguelangelserranogarcia.com">contacto@miguelangelserranogarcia.com</a></h2>
+      <div class="cta">
+        <a class="big" href="https://www.linkedin.com/in/miguelangelserranogarcia" rel="me">LinkedIn <span>→</span></a>
+        <a class="small" href="https://github.com/MaikelGTH" rel="me">GitHub</a>
+        <a class="small" href="portfolio/">Portfolio</a>
       </div>
     </section>
   </main>
 
   <footer class="site"><div class="wrap">© 2026 Miguel Ángel Serrano García · Madrid</div></footer>
+  <script src="assets/home.js?v=84eb4ddc"></script>
 </body>
 </html>

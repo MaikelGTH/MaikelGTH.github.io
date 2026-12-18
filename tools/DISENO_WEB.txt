@@ -133,3 +133,28 @@ python3 tools/step_to_glb.py estribo.step portfolio/model/estribo.glb [tol_mm=0.
 - Criterios: Goodman (fatiga), Langer (estática), ASME; vida con curva S-N
   (0,9 Sut a 1e3 ciclos, Se a 5e8). Optimiza el diámetro con fsolve para un FoS objetivo.
 - En la web solo se citan material, criterios, Kf y curva S-N.
+
+-------------------------------------------------------------------
+9. PORTADA NUEVA (18 dic 2026)
+-------------------------------------------------------------------
+- Generador: tools/build_home.py -> index.html. Estilos assets/home.css, efectos assets/home.js.
+- Orden: héroe a pantalla completa con montaje de todos los proyectos en gris
+  (assets/hero.mp4) y botón grande "Ver portfolio"; frase palabra a palabra;
+  proyectos destacados en carrusel horizontal ligado al scroll (en móvil, deslizar);
+  cifras que cuentan; experiencia con línea de tiempo que se dibuja al bajar;
+  herramientas y simuladores; formación y cursos; representación; competencias;
+  contacto grande.
+- Datos sacados de LinkedIn (18 dic) y del portfolio.
+- Nuevas ideas usadas: carrusel horizontal pegado al scroll (sticky + translateX),
+  línea de tiempo que se rellena, botón píldora dorado, cabecera translúcida con blur.
+
+-------------------------------------------------------------------
+10. REVISIÓN DE LINKEDIN (18 dic 2026) · cosas a corregir allí
+-------------------------------------------------------------------
+- Muchas palabras con guion (KTM-based, ram-air, variable-length, gas-dynamics,
+  pit-lane, race-control, run-offs) y rayas en el titular: él prefiere evitarlas.
+- Educación muestra "Grade: 4": él no quiere notas en CV; valorar quitarla.
+- Faltan en Proyectos: Ultimate Shaft Solver, estribos, CAD a CNC (Fagor),
+  Reto Ingenio Acciona/IRSST, casa térmica, fotoelasticidad; y enlazar la web.
+- Añadir la web en Contact info y en Featured (enlace al portfolio).
+- Certificaciones: falta Dibujo/CAM si quiere; la licencia 2025 caducada puede ir agrupada.
