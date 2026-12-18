@@ -18,25 +18,25 @@ function init() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.45;
+  renderer.toneMappingExposure = 1.0;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.02).texture;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x6b6157, 1.4));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x3a342e, 0.45));
 
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
   camera.position.set(0, 0, 7.2);
 
-  const key = new THREE.DirectionalLight(0xffffff, 3.2); key.position.set(3, 4, 6); scene.add(key);
-  const fill = new THREE.DirectionalLight(0xdfe6ee, 1.6); fill.position.set(-5, 2, 4); scene.add(fill);
+  const key = new THREE.DirectionalLight(0xffffff, 2.6); key.position.set(3, 4, 6); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xdfe6ee, 0.7); fill.position.set(-5, 2, 4); scene.add(fill);
   const rim = new THREE.DirectionalLight(0xd06a36, 1.4); rim.position.set(-4, -1, -3); scene.add(rim);
 
   const pivot = new THREE.Group(); scene.add(pivot);
 
   // Aluminio mecanizado
-  const alu = new THREE.MeshPhysicalMaterial({ color: 0xe4e7ea, metalness: 0.85, roughness: 0.32, envMapIntensity: 1.6, clearcoat: 0.3, clearcoatRoughness: 0.4, side: THREE.DoubleSide });
+  const alu = new THREE.MeshPhysicalMaterial({ color: 0xc9ced3, metalness: 0.95, roughness: 0.24, envMapIntensity: 1.25, clearcoat: 0.3, clearcoatRoughness: 0.4, side: THREE.DoubleSide });
   const wire = new THREE.MeshBasicMaterial({ color: 0xc9a96e, wireframe: true, transparent: true, opacity: 0 });
 
   const model = buildPeg(alu, wire);
@@ -66,11 +66,11 @@ function init() {
 
   // Fotogramas clave por paso: x (relativo al ancho), rotaciones, escala, fondo
   const K = [
-    { x: 0.00, y: 0.05, rx: 0.15, ry: 0.55, rz: -0.32, s: 1.25, bg: [22, 19, 15], w: 0 },
+    { x: 0.00, y: 0.05, rx: 0.45, ry: 0.28, rz: -0.22, s: 1.25, bg: [22, 19, 15], w: 0 },
     { x: 0.26, y: 0.02, rx: 0.35, ry: 1.75, rz: 0.45, s: 1.0, bg: [18, 22, 25], w: 0 },
     { x: -0.24, y: 0.04, rx: 0.9, ry: 3.1, rz: -0.15, s: 1.15, bg: [28, 18, 13], w: 0 },
     { x: 0.25, y: 0.02, rx: 0.2, ry: 4.6, rz: 1.15, s: 0.95, bg: [14, 20, 18], w: 1 },
-    { x: 0.00, y: 0.05, rx: 0.1, ry: 6.28 + 0.55, rz: -0.25, s: 1.3, bg: [21, 17, 14], w: 0 },
+    { x: 0.00, y: 0.05, rx: 0.45, ry: 6.28 + 0.28, rz: -0.2, s: 1.3, bg: [21, 17, 14], w: 0 },
   ];
   const smooth = t => t * t * (3 - 2 * t);
   const lerp = (a, b, t) => a + (b - a) * t;
