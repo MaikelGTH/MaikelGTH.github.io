@@ -24,6 +24,10 @@
     .gallery figure.wide { grid-column: 1 / -1; }
     .gallery img { display: block; width: 100%; height: 220px; object-fit: cover; }
     .gallery figure.wide img { height: 300px; }
+    .gallery video { display: block; width: 100%; height: 220px; object-fit: cover; background: #000; }
+    .gallery video.tall { height: 380px; object-fit: contain; }
+    .gallery figure.wide video { height: 300px; }
+    .gallery figure.wide video.tall { height: 420px; }
     .gallery figcaption { font-size: .82rem; color: var(--muted); margin-top: 6px; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: .4em; }
     .chips span { font-family: var(--sans); font-size: .74rem; letter-spacing: .06em; padding: .3em .75em; border: 1px solid var(--line); background: var(--surface); }
@@ -76,6 +80,8 @@
           <figure><img src="img/rc-electronica.jpg" alt="Montaje de la electrónica: Arduino, driver, servo, motor y baterías" loading="lazy"><figcaption>Electrónica y control por Bluetooth.</figcaption></figure>
           <figure class="wide"><img src="img/rc-render-entorno.jpg" alt="Render del coche RC completo con alerón" loading="lazy"><figcaption>Render final del prototipo.</figcaption></figure>
           <figure><img src="img/rc-piezas-impresas.jpg" alt="Piezas de la dirección preparadas para imprimir" loading="lazy"><figcaption>Dirección de piñón y cremallera lista para imprimir.</figcaption></figure>
+          <figure><video class="tall" src="video/rc-pruebas.mp4" poster="video/rc-pruebas.jpg" controls muted playsinline preload="metadata"></video><figcaption>Primeras pruebas de conducción.</figcaption></figure>
+          <figure><video class="tall" src="video/rc-giro.mp4" poster="video/rc-giro.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>Giro con la dirección propia.</figcaption></figure>
           <figure class="wide"><img src="img/rc-equipo.jpg" alt="El equipo con el coche RC terminado" loading="lazy"><figcaption>El coche terminado, el día de la presentación.</figcaption></figure>
         </div>
       </div>
@@ -94,7 +100,27 @@
         </div>
         <div class="gallery">
           <figure><img src="img/estribo-pieza.jpg" alt="Estribo de aluminio mecanizado con moleteado" loading="lazy"><figcaption>Estribo terminado.</figcaption></figure>
+          <figure><img src="img/estribo-mecanizado.jpg" alt="Estribo de aluminio con el moleteado" loading="lazy"><figcaption>Detalle del moleteado.</figcaption></figure>
           <figure><img src="img/estribo-taller.jpg" alt="Taladrado de una pieza de aluminio en el taller" loading="lazy"><figcaption>Trabajo en el taller.</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="escape">
+      <span class="when">2025 – 2026</span>
+      <h2>Fabricación del escape</h2>
+      <p class="org">UPM MotoStudent Petrol</p>
+      <div class="body">
+        <div class="text">
+          <p>Apoyo en la fabricación del escape de la moto del equipo, en el taller de la escuela: corte y amolado de los tramos de tubo, preparación de las uniones y soldadura.</p>
+          <p>Es trabajo de taller puro, pero me sirvió para entender cómo se traduce un diseño de escape en piezas reales y qué detalles del diseño facilitan o complican la fabricación.</p>
+          <div class="chips"><span>Taller</span><span>Soldadura MIG</span><span>Corte y amolado</span><span>Fabricación</span></div>
+        </div>
+        <div class="gallery">
+          <figure><img src="img/escape-amolado.jpg" alt="Amolado de un tramo de tubo del escape" loading="lazy"><figcaption>Amolado de un tramo de tubo.</figcaption></figure>
+          <figure><img src="img/escape-corte.jpg" alt="Corte de tubo con radial en el taller" loading="lazy"><figcaption>Corte de tubo.</figcaption></figure>
+          <figure class="wide"><img src="img/escape-soldadura.jpg" alt="Soldadura de un tramo del escape" loading="lazy"><figcaption>Soldadura de un tramo del escape.</figcaption></figure>
+          <figure class="wide"><img src="img/motostudent-moto.jpg" alt="La moto del equipo UPM MotoStudent Petrol en el box" loading="lazy"><figcaption>La moto del equipo en el box.</figcaption></figure>
         </div>
       </div>
     </article>
@@ -117,6 +143,40 @@
       </div>
     </article>
 
+    <article class="project" id="fotoelasticidad">
+      <span class="when">Laboratorio</span>
+      <h2>Fotoelasticidad</h2>
+      <p class="org">Práctica de laboratorio · UPM</p>
+      <div class="body">
+        <div class="text">
+          <p>Práctica de laboratorio con un polariscopio. Una probeta de material birrefringente con un agujero central se carga a flexión y, con luz polarizada, el campo de tensiones se hace visible como franjas de colores.</p>
+          <p>Al aumentar la carga aparecen más franjas isocromáticas y se agrupan alrededor del agujero y de los apoyos, que es justo donde se concentran las tensiones. Es la forma más directa que he visto de comprobar a simple vista lo que luego calculas con un factor de concentración o con elementos finitos.</p>
+          <div class="chips"><span>Fotoelasticidad</span><span>Concentración de tensiones</span><span>Ensayo experimental</span></div>
+        </div>
+        <div class="gallery">
+          <figure class="wide"><video src="video/fotoelasticidad.mp4" poster="video/fotoelasticidad.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>Franjas isocromáticas al cargar la probeta.</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="gopro">
+      <span class="when">DAO</span>
+      <h2>Soporte para GoPro</h2>
+      <p class="org">Dibujo asistido por ordenador · UPM</p>
+      <div class="body">
+        <div class="text">
+          <p>Trabajo de la asignatura de DAO: modelar en CAD un soporte de GoPro real y sacar sus planos. Empezamos midiendo la pieza física, acotando sobre fotos, y a partir de esas medidas levantamos el modelo y los planos de cada componente.</p>
+          <p>Por ahora están las medidas y uno de los planos; iré subiendo el modelo completo.</p>
+          <div class="chips"><span>DAO</span><span>CAD</span><span>Planos</span><span>Acotación</span></div>
+        </div>
+        <div class="gallery">
+          <figure><img src="img/gopro-medidas-1.jpg" alt="Toma de medidas del soporte de GoPro sobre una foto" loading="lazy"><figcaption>Toma de medidas.</figcaption></figure>
+          <figure><img src="img/gopro-medidas-2.jpg" alt="Cotas del soporte de GoPro" loading="lazy"><figcaption>Cotas del soporte.</figcaption></figure>
+          <figure class="wide"><video class="tall" src="video/gopro-plano.mp4" poster="video/gopro-plano.jpg" controls muted playsinline preload="metadata"></video><figcaption>Plano de una de las piezas.</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
     <article class="project" id="kart">
       <span class="when">desde 2023</span>
       <h2>Restauración de un kart de competición</h2>
@@ -130,6 +190,8 @@
         <div class="gallery">
           <figure><img src="img/kart-buje.jpg" alt="Pieza del kart durante la restauración" loading="lazy"><figcaption>Pieza del kart durante la restauración.</figcaption></figure>
           <figure><img src="img/kart-detalle.jpg" alt="Detalle del chasis del kart durante la revisión" loading="lazy"><figcaption>Detalle del chasis durante la revisión.</figcaption></figure>
+          <figure><video class="tall" src="video/kart-vista.mp4" poster="video/kart-vista.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>El kart en el taller de casa.</figcaption></figure>
+          <figure><video class="tall" src="video/kart-cad.mp4" poster="video/kart-cad.jpg" controls muted playsinline preload="metadata"></video><figcaption>Modelando una pieza nueva en CAD.</figcaption></figure>
         </div>
       </div>
     </article>
