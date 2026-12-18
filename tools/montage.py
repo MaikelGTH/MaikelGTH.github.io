@@ -6,7 +6,7 @@ GROUPS = {
  'admision': ['admision-cad'],
  'estribo': ['estribo-montado','estribo-moto','estribo-comparacion'],
  'motor-ktm': ['motor-culata','motor-eje','motor-embrague','motor-pieza'],
- 'cam': ['cam-croquis','cam-modelo','cam-utillaje','cam-plano'],
+ 'cam': ['cam-plano','cam-modelo'],
  'rodadas': ['rodada-muro','rodada-box','rodada-arranque','rodada-pista'],
  'escape': ['escape-moto'],
  'fotoelasticidad': ['fotoelasticidad','fotoelasticidad-ensayo'],

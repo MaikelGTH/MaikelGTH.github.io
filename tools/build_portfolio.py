@@ -105,10 +105,9 @@ PROJECTS = [
          ('i', 'cam-sandvik.jpg', 'Selección de herramienta y datos de corte con Sandvik.', 'Tool selection and cutting data with Sandvik.'),
          ('i', 'cam-simulacion.jpg', 'Simulación de las trayectorias.', 'Toolpath simulation.'),
          ('i', 'cam-adaptativo.jpg', 'Desbaste adaptativo del material restante.', 'Adaptive roughing of the remaining stock.'),
-         ('v', 'cam-croquis', '1. Croquis de la pieza en CAD.', '1. Part sketch in CAD.'),
-         ('v', 'cam-modelo', '2. Modelo 3D de la pieza y el utillaje.', '2. 3D model of the part and fixture.'),
-         ('v', 'cam-utillaje', '3. Pieza y utillaje preparados para el CAM.', '3. Part and fixture ready for CAM.'),
-         ('v', 'cam-plano', '4. Plano de fabricación.', '4. Manufacturing drawing.')]),
+         ('v', 'cam-croquis', 'CAD 1. Croquis de la pieza.', 'CAD 1. Part sketch.'),
+         ('v', 'cam-modelo', 'CAD 2. Modelo 3D de la pieza y el utillaje.', 'CAD 2. 3D model of the part and fixture.'),
+         ('v', 'cam-utillaje', 'CAD 3. Pieza y utillaje listos para el CAM.', 'CAD 3. Part and fixture ready for CAM.')]),
 
  dict(id='rodadas', when=('2025 – 2026', '2025 – 2026'),
   title=('Rodadas y pruebas en pista', 'Track days and testing'), org=('UPM MotoStudent Petrol', 'UPM MotoStudent Petrol'),
