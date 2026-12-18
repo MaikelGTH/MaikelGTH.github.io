@@ -195,6 +195,13 @@ page = f'''<!doctype html>
     </div>
   </section>
 
+  <section class="hscroll bp" id="portfolio" aria-label="Portfolio">
+    <div class="sticky">
+      <div class="hs-head"><span class="kicker">Portfolio</span><h2>{L('Proyectos destacados', 'Featured projects')}</h2><a href="portfolio/">{L('Todos los proyectos →', 'All projects →')}</a></div>
+      <div class="track">{featured()}</div>
+    </div>
+  </section>
+
   <section class="statement bp"><p class="words l-es">{words(STATEMENT[0])}</p><p class="words l-en">{words(STATEMENT[1])}</p></section>
 
   <section class="stats bp">
@@ -250,13 +257,6 @@ page = f'''<!doctype html>
     </section>
   </main>
 
-  <section class="hscroll bp" id="portfolio" aria-label="Portfolio">
-    <div class="sticky">
-      <div class="hs-head"><span class="kicker">06 · Portfolio</span><h2>{L('Proyectos destacados', 'Featured projects')}</h2><a href="portfolio/">{L('Todos los proyectos →', 'All projects →')}</a></div>
-      <div class="track">{featured()}</div>
-      <div class="bar"><i></i></div>
-    </div>
-  </section>
 
   <div class="main2">
     <section class="contact bp bpwrap" id="contacto">
