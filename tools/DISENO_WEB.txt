@@ -1,0 +1,123 @@
+DISEÑO WEB · MEMORIA DE TRABAJO (miguelangelserranogarcia.com)
+===============================================================
+Archivo vivo: aquí se apunta todo lo que se decide sobre el diseño de la web,
+las referencias, cómo se ejecuta cada efecto y lo que falta pedirle a Miguel Ángel.
+Copia en el PC: D:\Experiencia, Resume, CV, Portfolio\Memoria\DISENO_WEB.txt
+Copia en el repo: tools/DISENO_WEB.txt
+
+-------------------------------------------------------------------
+1. LO QUE PIDE MIGUEL ÁNGEL (18 dic 2026)
+-------------------------------------------------------------------
+- Web más dinámica, que al bajar se vayan desplegando textos y vídeos.
+- Vídeos estáticos: en bucle, sin poder pararlos, ni ampliarlos, ni pantalla completa.
+- Vídeos verticales a los lados; horizontales en grande al bajar.
+- Vídeo de fondo detrás del texto, opaco (15-20 %), en gris oscuro para que el
+  texto contraste; que solo se reproduzca mientras estás en esa parte.
+- Montajes de ~1 minuto con fragmentos donde haya muchos vídeos.
+- Botón ES / EN (toda la web).
+- El estribo con el efecto de la botella (producto 3D que gira al bajar).
+- Coger ideas de Pinterest; apuntar estilos, animaciones y cómo se hacen.
+- Más adelante pasará una skill de frontend.
+
+-------------------------------------------------------------------
+2. REFERENCIAS (Pinterest) Y QUÉ SE COGE DE CADA UNA
+-------------------------------------------------------------------
+[R1] Botella "Strawberry / Chokeberry" (pin 137148751148079422) -> ESTRIBO
+  Qué hace: el producto (botella 3D) queda fijo en pantalla y gira/inclina con el
+  scroll mientras el fondo cambia de color y el título gigante cambia de palabra.
+  Las "diapositivas" pasan por detrás y el producto es el hilo conductor.
+  Cómo: sección alta (≈500vh) con un escenario sticky de 100vh. three.js pinta el
+  modelo; el progreso de scroll (0-1) interpola posición, rotación y escala entre
+  fotogramas clave. Textos de cada paso con fundido cruzado. Fondo con transición
+  de color por paso.
+
+[R2] Botella "EUROPA / Cosmic flavours" (pin 1003528729443409325) -> ESTRIBO (portada)
+  Qué hace: palabra gigante condensada detrás del producto, el producto tumbado
+  "dentro" de la palabra: una capa de texto relleno detrás y otra en contorno
+  delante, así el objeto queda entre dos capas. Paleta oscura + naranja tostado
+  + crema. Tipografía display muy condensada (BN Smash).
+  Cómo: texto relleno (z 1) < canvas 3D (z 2) < mismo texto en contorno
+  (-webkit-text-stroke, z 3). Fuente libre equivalente: "Anton" o "Big Shoulders
+  Display" (Google Fonts).
+
+[R3] Forge Automotive (pin 569353577917214566, SOTD) -> FOTOS / tono general
+  Qué hace: oscuro cinematográfico, serif fina grande (encaja con la Cormorant
+  que ya usa la web), frase que se va "encendiendo" palabra a palabra (gris ->
+  blanco) al bajar, fotos a sangre con paneles divididos, revelado con máscara.
+  Hecho con Next.js + GSAP + WebGL.
+  Cómo: frase partida en <span> por palabra; su opacidad depende del progreso de
+  scroll de la sección. Imágenes con clip-path inset que se abre al entrar.
+
+[R4] Rolls-Royce Black Badge (pin 854839573013670801) -> ENTRAR EN LOS PROYECTOS
+  Qué hace: índice de modelos en rejilla (choose your Rolls-Royce); al elegir uno
+  entra con una cortina/barrido a una ficha dividida (producto en claro a la
+  izquierda, panel oscuro con datos a la derecha).
+  Cómo: rejilla de tarjetas al principio del portfolio (número, título, año,
+  póster). Al pasar el ratón se reproduce el montaje en miniatura. Al pulsar,
+  una cortina cruza la pantalla, salta al proyecto y se retira.
+
+[R5] Prop firm verde neón (pin 935482153865056813) -> SEGÚN VAS BAJANDO
+  Qué hace: cifras que cuentan hacia arriba al aparecer ($400K+, 15K+), líneas
+  de ejes que crecen, texto gigante que se desplaza en horizontal con el scroll
+  y textos apilados repetidos detrás de un objeto 3D.
+  Cómo: contador con IntersectionObserver + requestAnimationFrame; franja de
+  texto gigante con translateX ligado al scroll (marquesina).
+
+[R6] Squarespace "diseño inteligente" (enlaces del 18 dic): pendiente de revisar
+  con él qué le gustó; se abrieron pero no se analizaron.
+
+-------------------------------------------------------------------
+3. SISTEMA ACTUAL (lo que ya está hecho)
+-------------------------------------------------------------------
+- Generador: tools/build_portfolio.py -> portfolio/index.html (textos ES/EN y
+  media en el propio script). Nunca editar index.html a mano: editar el script.
+- Montajes de fondo: tools/montage.py -> portfolio/video/bg-<proyecto>.mp4
+  (960x540, sin audio, CRF 33, fragmentos de cada clip, máx. ~60 s).
+- portfolio/portfolio.css y portfolio.js: secciones con vídeo de fondo en gris al
+  20 % + degradado oscuro; verticales en carriles laterales; horizontales grandes;
+  aparición al bajar; vídeos sin controles (pointer-events: none), se cargan al
+  acercarse y solo se reproducen visibles.
+- Idioma: assets/lang.js + clases .l-es / .l-en (botón EN/ES en la cabecera,
+  ?lang=en en la URL, se recuerda). De momento solo el portfolio tiene textos EN.
+- Vídeos: H.264, sin audio, ≤1280 px lado largo, CRF 28, +faststart.
+
+-------------------------------------------------------------------
+4. PALETA Y TIPOGRAFÍA
+-------------------------------------------------------------------
+- Base web: crema #f4efe4, tinta #1d211c, verde inglés #1f4030, oro #a8844f.
+- Secciones de vídeo: grafito #141615, texto #ece6da, oro #c9a96e.
+- Estribo (R1/R2): grafito + aluminio + acento cobre/naranja tostado #c4572a.
+- Serif display: Cormorant Garamond; texto: EB Garamond; etiquetas: Jost.
+- Display condensada para la palabra gigante: Anton.
+
+-------------------------------------------------------------------
+5. LO QUE NECESITO DE MIGUEL ÁNGEL
+-------------------------------------------------------------------
+[ ] STEP (o STL) del estribo final y, si se puede, del estribo comercial.
+    -> Lo paso a GLB (trimesh/cadquery) y sustituye al modelo 3D simplificado.
+    -> Ponerlo en una carpeta conectada o subirlo al chat.
+[ ] Peso real de los dos estribos (g) para el contador.
+[ ] Material y acabado (¿7075? ¿anodizado?) si se puede decir.
+[ ] Vídeos del estribo terminado que dijo que pasaría.
+[ ] Fotos de la suspensión del coche RC.
+[ ] Nombre del circuito de las rodadas.
+[ ] Qué le gustó de los enlaces de Squarespace.
+[ ] La skill de frontend cuando la tenga.
+
+-------------------------------------------------------------------
+6. CÓMO CONVERTIR EL STEP A GLB (cuando llegue)
+-------------------------------------------------------------------
+pip install cadquery trimesh   (o: pip install gmsh trimesh)
+python3 tools/step_to_glb.py estribo.step portfolio/model/estribo.glb
+- Teselar con tolerancia 0,05 mm, unidades mm -> m (x0,001), centrar en el
+  origen, eje largo en X. Objetivo < 1,5 MB (Draco opcional).
+- three.js lo carga con GLTFLoader; si no existe, usa el modelo simplificado.
+
+-------------------------------------------------------------------
+7. IDEAS PENDIENTES
+-------------------------------------------------------------------
+- Admisión (cuando se pueda enseñar, oct 2027): mismo efecto 3D con el airbox.
+- Kart: antes/después con deslizador.
+- CAD a CNC: trayectoria de herramienta dibujándose con el scroll (SVG stroke).
+- Traducir portada, Diseño mecánico y Motores térmicos.
+- Cursor personalizado y transiciones entre páginas (View Transitions API).

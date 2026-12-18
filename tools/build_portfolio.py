@@ -52,7 +52,7 @@ PROJECTS = [
   chips=(['Admisión', 'CAD', 'Integración'], ['Intake', 'CAD', 'Integration']),
   media=[('v', 'admision-cad', 'Recorrido por el modelo CAD de la moto.', 'A walk through the CAD model of the bike.')]),
 
- dict(id='estribo', when=('2025 – 2026', '2025 – 2026'),
+ dict(id='estribo', story=True, when=('2025 – 2026', '2025 – 2026'),
   title=('Estribos de aluminio mecanizado', 'Machined aluminium footpegs'), org=('UPM MotoStudent Petrol', 'UPM MotoStudent Petrol'),
   es=['Los estribos de la moto, diseñados desde cero para sustituir a los que el equipo compraba. Los dimensioné a flexión, para el caso de levantar la moto apoyándose en ellos, y a impacto en caída, con un pequeño programa en Python de cálculo a fatiga que más tarde se convirtió en el <a href="../diseno-mecanico/calculo-ejes/">Ultimate Shaft Solver</a>.',
       'El cálculo mostró que sobraba material, así que fui quitándolo paso a paso, comprobando vibraciones y fatiga y sin perder de vista que la pieza siguiera siendo fácil de mecanizar. El resultado pesa hasta un 60 % menos que los estribos comerciales y ahora el equipo los fabrica en su propia CNC.',
@@ -218,6 +218,64 @@ def vid(name, cls):
     return (f'<video class="{cls}" data-src="video/{name}.mp4" poster="video/{name}.jpg" muted loop playsinline '
             f'disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video>')
 
+
+STEPS = [
+  ('Diseñado desde cero', 'Designed from scratch',
+   'Para sustituir al estribo comercial que compraba el equipo.', 'To replace the commercial footpeg the team used to buy.', 'left', None),
+  ('Flexión e impacto', 'Bending and impact',
+   'Dimensionado para cuando se levanta la moto apoyándose en él y para el golpe en una caída.', 'Sized for lifting the bike by standing on it and for the hit in a crash.', 'left', None),
+  ('menos peso', 'less weight',
+   'que los estribos comerciales. El cálculo mostró que sobraba material y lo fui quitando paso a paso.', 'than the commercial footpegs. The calculation showed there was material to spare, so I removed it step by step.', 'right', 60),
+  ('Fatiga, en Python', 'Fatigue, in Python',
+   'Un programa propio de cálculo a fatiga que después se convirtió en el <a href="../diseno-mecanico/calculo-ejes/">Ultimate Shaft Solver</a>.', 'My own fatigue program, which later became the <a href="../diseno-mecanico/calculo-ejes/">Ultimate Shaft Solver</a>.', 'left', None),
+  ('Fabricado por el equipo', 'Made by the team',
+   'Ahora el equipo los mecaniza en su propia CNC.', 'The team now machines them on its own CNC.', 'right', None),
+]
+def story_html():
+    steps = []
+    for k, (h_es, h_en, t_es, t_en, side, count) in enumerate(STEPS):
+        big = f'<div class="big"><span class="minus">−</span><span data-count="{count}">0</span><span class="pct">%</span></div>' if count else ''
+        steps.append(f'<div class="story-step {side}" data-step="{k}"><span class="n">0{k+1} / 0{len(STEPS)}</span>{big}'
+                     f'<h3>{L(h_es, h_en)}</h3><p>{L(t_es, t_en, raw=True)}</p></div>')
+    return f'''
+<section class="story" id="estribo-3d" aria-label="Estribo">
+  <div class="stage">
+    <div class="word back" aria-hidden="true">{L('ESTRIBO', 'FOOTPEG')}</div>
+    <canvas class="model" aria-hidden="true"></canvas>
+    <div class="word front" aria-hidden="true">{L('ESTRIBO', 'FOOTPEG')}</div>
+    <div class="story-head"><span class="when">UPM MotoStudent Petrol · 2025 – 2026</span><h2>{L('Estribos de aluminio mecanizado', 'Machined aluminium footpegs')}</h2></div>
+    {''.join(steps)}
+    <div class="dots">{''.join('<i></i>' for _ in STEPS)}</div>
+    <p class="model-note">{L('Modelo 3D simplificado', 'Simplified 3D model')}</p>
+    <p class="scroll-hint">{L('Baja', 'Scroll')}</p>
+  </div>
+</section>'''
+
+
+def cards_html():
+    out = []
+    for k, p in enumerate(PROJECTS):
+        bg = os.path.exists(os.path.join(P, 'video', f'bg-{p["id"]}.mp4'))
+        img = next((m[1] for m in p['media'] if m[0] == 'i'), None)
+        poster = f'video/bg-{p["id"]}.jpg' if bg else f'img/{img}'
+        prev = f' data-preview="video/bg-{p["id"]}.mp4"' if bg else ''
+        out.append(f'<a class="card reveal" href="#{p["id"] if not p.get("story") else "estribo-3d"}"{prev}>'
+                   f'<img src="{poster}" alt="" loading="lazy"><span class="num">{k+1:02d}</span>'
+                   f'<span class="meta"><span class="when">{L(*p["when"])}</span><span class="t">{L(*p["title"])}</span>'
+                   f'<span class="o">{L(*p["org"])}</span></span></a>')
+    return '<section class="index" id="indice"><div class="index-head reveal"><span class="when">' + L('Índice', 'Index') + \
+           '</span><h2>' + L(f'{len(PROJECTS)} proyectos', f'{len(PROJECTS)} projects') + '</h2></div><div class="cards">' + ''.join(out) + '</div></section>'
+
+def marquee(es, en):
+    rep = lambda t: ' '.join([t] * 6)
+    return f'<div class="marquee" aria-hidden="true"><div class="track">{L(rep(es), rep(en))}</div></div>'
+
+STATEMENT = ('Diseñar, calcular, fabricar y probarlo en pista. Esto es lo que he hecho en cada proyecto y lo que he aprendido haciéndolo.',
+             'Design it, calculate it, build it and test it on track. This is what I did in each project and what I learned doing it.')
+def statement():
+    w = lambda t: ' '.join(f'<span class="w">{x}</span>' for x in e(t).split())
+    return f'<section class="statement"><p class="words l-es">{w(STATEMENT[0])}</p><p class="words l-en">{w(STATEMENT[1])}</p></section>'
+
 def project(p):
     vert, horiz, imgs = [], [], []
     for m in p['media']:
@@ -239,7 +297,12 @@ def project(p):
     chips = '<div class="chips">' + ''.join(f'<span>{x}</span>' for x in p['chips'][0]) + '</div>'
     chips_en = '<div class="chips">' + ''.join(f'<span>{x}</span>' for x in p['chips'][1]) + '</div>'
     bgv = f'<div class="bgwrap" aria-hidden="true">{vid("bg-" + p["id"], "bg")}</div>' if bg else ''
-    return f'''
+    if p.get('story'):
+        es_body = '<p>' + p['es'][-1] + '</p>'
+        en_body = '<p>' + p['en'][-1] + '</p>'
+    else:
+        es_body, en_body = body(p['es']), body(p['en'])
+    return (story_html() if p.get('story') else '') + f'''
 <section class="proj{' has-bg' if bg else ''}{' no-rails' if not vert else ''}" id="{p['id']}">
   {bgv}
   <div class="proj-grid">
@@ -250,8 +313,8 @@ def project(p):
         <h2>{L(*p['title'])}</h2>
         <p class="org">{L(*p['org'])}</p>
       </header>
-      <div class="text reveal l-es">{body(p['es'])}{chips}</div>
-      <div class="text reveal l-en">{body(p['en'])}{chips_en}</div>
+      <div class="text reveal l-es">{es_body}{chips}</div>
+      <div class="text reveal l-en">{en_body}{chips_en}</div>
       {hz}
       {gal}
     </div>
@@ -268,6 +331,7 @@ page = '''<!doctype html>
   <meta name="description" content="Portfolio de proyectos de Miguel Ángel Serrano García: MotoStudent, CAD y CNC, coche RC de UPM Racing, ensayos y restauración de un kart.">
   <link rel="canonical" href="https://miguelangelserranogarcia.com/portfolio/">
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
   <link rel="stylesheet" href="portfolio.css">
   <script src="../assets/theme.js"></script>
   <script src="../assets/lang.js"></script>
@@ -293,11 +357,15 @@ page = '''<!doctype html>
     </div>
   </div>
 
-  <main>''' + ''.join(project(p) for p in PROJECTS) + '''
+  <div class="wipe" aria-hidden="true"></div>
+  <main>''' + statement() + cards_html() + marquee('DISEÑO · CÁLCULO · FABRICACIÓN · PISTA ·', 'DESIGN · CALCULATION · MANUFACTURING · TRACK ·') + ''.join(
+      (marquee('ENSAYOS · TALLER · APRENDIZAJE ·', 'TESTS · WORKSHOP · LEARNING ·') if p['id'] == 'casa-termica' else '') + project(p) for p in PROJECTS) + '''
   </main>
 
   <footer class="site"><div class="wrap">© 2026 Miguel Ángel Serrano García</div></footer>
   <script src="portfolio.js"></script>
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <script type="module" src="estribo3d.js"></script>
 </body>
 </html>
 '''
