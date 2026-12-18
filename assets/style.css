@@ -92,3 +92,9 @@ footer.site a { color: #f4efe4; }
 
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Idioma */
+html:not(.lang-en) .l-en { display: none !important; }
+html.lang-en .l-es { display: none !important; }
+.lang-btn { font-family: var(--sans); font-size: .72rem; letter-spacing: .14em; font-weight: 600; background: none; color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: .35em .8em; cursor: pointer; }
+.lang-btn:hover { border-color: var(--gold); }

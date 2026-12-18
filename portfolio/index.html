@@ -4,34 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio · Miguel Ángel Serrano García</title>
-  <meta name="description" content="Portfolio de proyectos de Miguel Ángel Serrano García: coche RC de UPM Racing, casa térmica, restauración de un kart y formación en mecánica de motos con EMA Competición.">
+  <meta name="description" content="Portfolio de proyectos de Miguel Ángel Serrano García: MotoStudent, CAD y CNC, coche RC de UPM Racing, ensayos y restauración de un kart.">
   <link rel="canonical" href="https://miguelangelserranogarcia.com/portfolio/">
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="portfolio.css">
   <script src="../assets/theme.js"></script>
-  <style>
-    .project { margin: 3em 0 0; padding-top: 2.4em; border-top: 1px solid var(--line); }
-    .project:first-of-type { border-top: 0; padding-top: 0; }
-    .project .when { font-family: var(--sans); font-size: .72rem; text-transform: uppercase; letter-spacing: .16em; color: var(--gold); }
-    .project h2 { margin: .15em 0 .2em; }
-    .project .org { margin: 0 0 1.2em; color: var(--muted); font-style: italic; }
-    .project .body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
-    @media (max-width: 820px) { .project .body { grid-template-columns: 1fr; } }
-    .project .text p { margin: 0 0 1em; }
-    .project .text ul { margin: 0 0 1em; padding-left: 1.1em; }
-    .project .text li { margin: .35em 0; }
-    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--line); padding: 8px; }
-    .gallery figure.wide { grid-column: 1 / -1; }
-    .gallery img { display: block; width: 100%; height: 220px; object-fit: cover; }
-    .gallery figure.wide img { height: 300px; }
-    .gallery video { display: block; width: 100%; height: 220px; object-fit: cover; background: #000; }
-    .gallery video.tall { height: 380px; object-fit: contain; }
-    .gallery figure.wide video { height: 300px; }
-    .gallery figure.wide video.tall { height: 420px; }
-    .gallery figcaption { font-size: .82rem; color: var(--muted); margin-top: 6px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: .4em; }
-    .chips span { font-family: var(--sans); font-size: .74rem; letter-spacing: .06em; padding: .3em .75em; border: 1px solid var(--line); background: var(--surface); }
-  </style>
+  <script src="../assets/lang.js"></script>
 </head>
 <body>
   <header class="site">
@@ -39,277 +17,280 @@
       <a class="brand" href="../">Miguel Ángel Serrano García</a>
       <nav>
         <a href="./" aria-current="page">Portfolio</a>
-        <a href="../diseno-mecanico/">Diseño mecánico</a>
-        <a href="../motores-termicos/">Motores térmicos</a>
+        <a href="../diseno-mecanico/"><span class="l-es">Diseño mecánico</span><span class="l-en">Mechanical design</span></a>
+        <a href="../motores-termicos/"><span class="l-es">Motores térmicos</span><span class="l-en">Heat engines</span></a>
       </nav>
     </div>
   </header>
 
   <div class="page-head">
     <div class="wrap">
-      <p class="eyebrow">Sección</p>
+      <p class="eyebrow"><span class="l-es">Sección</span><span class="l-en">Section</span></p>
       <h1>Portfolio</h1>
-      <p class="lead">Proyectos y formación práctica, contados con lo que hice en cada uno y lo que me llevé.</p>
+      <p class="lead"><span class="l-es">Proyectos y formación práctica, contados con lo que hice en cada uno y lo que me llevé.</span><span class="l-en">Projects and practical training, told through what I did in each one and what I took from it.</span></p>
     </div>
   </div>
 
-  <main class="wrap">
-
-    <article class="project" id="coche-rc">
-      <span class="when">oct 2024 – ago 2025</span>
-      <h2>Coche RC de UPM Racing</h2>
-      <p class="org">Formula Student Academy · UPM Racing</p>
-      <div class="body">
-        <div class="text">
-          <p>Un coche radiocontrolado diseñado, fabricado y probado en equipo dentro de la academia de Formula Student. Hicimos el ciclo completo, desde el concepto hasta la fabricación, con la vista puesta en que fuera adaptable, rápido y seguro.</p>
-          <ul>
-            <li>Suspensión trasera con juntas cardan: un único eje motriz y, aun así, movimiento vertical independiente en cada rueda para mejorar la tracción.</li>
-            <li>Módulo de dirección propio, con su geometría de suspensión, integrado en la parte delantera del chasis.</li>
-            <li>Electrónica y control modulares con Arduino y Bluetooth, con un protocolo de seguridad por etapas (TSMS, Ready To Drive y Motor On).</li>
-            <li>Piezas impresas en 3D en PLA y ABS según la función de cada una, fabricadas con el FabLab de la ETSIDI.</li>
-          </ul>
-          <p>Mi parte estuvo en el diseño en CAD y la validación por elementos finitos de la suspensión, la disposición de la transmisión trasera con junta cardan y la integración de la electrónica. Al final defendimos el diseño ante ingenieros de la industria.</p>
-          <p>La electrónica la monté yo: un Arduino que recibe las órdenes por Bluetooth desde una aplicación en la tableta, un driver IBT-2 para el motor de tracción, un servo para la dirección y un pack de baterías de litio, todo sobre soportes impresos.</p>
-          <p>Del estudio de los ángulos de la junta cardan salió después un pequeño programa que dibuja el layout y los ángulos. Lo convertí en el <a href="../diseno-mecanico/junta-cardan/">simulador de doble junta cardan</a> de esta web.</p>
-          <div class="chips"><span>CAD</span><span>FEA</span><span>Juntas cardan</span><span>Arduino</span><span>Impresión 3D</span><span>Trabajo en equipo</span></div>
-        </div>
-        <div class="gallery">
-          <figure class="wide"><img src="img/rc-cad.jpg" alt="Modelo CAD completo del coche RC" loading="lazy"><figcaption>Modelo completo en CAD.</figcaption></figure>
-          <figure><img src="img/rc-electronica.jpg" alt="Montaje de la electrónica: Arduino, driver, servo, motor y baterías" loading="lazy"><figcaption>Electrónica y control por Bluetooth.</figcaption></figure>
-          <figure class="wide"><img src="img/rc-render-entorno.jpg" alt="Render del coche RC completo con alerón" loading="lazy"><figcaption>Render final del prototipo.</figcaption></figure>
-          <figure><img src="img/rc-piezas-impresas.jpg" alt="Piezas de la dirección preparadas para imprimir" loading="lazy"><figcaption>Dirección de piñón y cremallera lista para imprimir.</figcaption></figure>
-          <figure><video class="tall" src="video/rc-pruebas.mp4" poster="video/rc-pruebas.jpg" controls muted playsinline preload="metadata"></video><figcaption>Primeras pruebas de conducción.</figcaption></figure>
-          <figure><video class="tall" src="video/rc-giro.mp4" poster="video/rc-giro.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>Giro con la dirección propia.</figcaption></figure>
-          <figure class="wide"><img style="object-position: center 85%" src="img/rc-equipo.jpg" alt="El equipo con el coche RC terminado" loading="lazy"><figcaption>El coche terminado, el día de la presentación.</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="project" id="admision">
-      <span class="when">2025 – 2027</span>
-      <h2>Sistema de admisión</h2>
-      <p class="org">UPM MotoStudent Petrol</p>
-      <div class="body">
-        <div class="text">
-          <p>Desarrollo del sistema de admisión de la moto del equipo, integrado en el modelo CAD de la moto completa junto al chasis y el resto de sistemas.</p>
-          <p>Es un proyecto confidencial hasta la competición de MotoStudent en MotorLand, en octubre de 2027, así que por ahora solo puedo enseñar este vídeo. Después de la carrera contaré el diseño completo.</p>
-          <div class="chips"><span>Admisión</span><span>CAD</span><span>Integración</span></div>
-        </div>
-        <div class="gallery">
-          <figure class="wide"><video class="tall" src="video/admision-cad.mp4" poster="video/admision-cad.jpg" controls muted playsinline preload="metadata"></video><figcaption>Recorrido por el modelo CAD de la moto.</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="project" id="estribo">
-      <span class="when">2025 – 2026</span>
-      <h2>Estribos de aluminio mecanizado</h2>
-      <p class="org">UPM MotoStudent Petrol</p>
-      <div class="body">
-        <div class="text">
-          <p>Los estribos de la moto, diseñados desde cero para sustituir a los que el equipo compraba. Los dimensioné a flexión, para el caso de levantar la moto apoyándose en ellos, y a impacto en caída, con un pequeño programa en Python de cálculo a fatiga que más tarde se convirtió en el <a href="../diseno-mecanico/calculo-ejes/">Ultimate Shaft Solver</a>.</p>
-          <p>El cálculo mostró que sobraba material, así que fui quitándolo paso a paso, comprobando vibraciones y fatiga y sin perder de vista que la pieza siguiera siendo fácil de mecanizar. El resultado pesa hasta un 60 % menos que los estribos comerciales y ahora el equipo los fabrica en su propia CNC.</p>
-          <p>Estamos preparando un documento completo con el diseño y las simulaciones.</p>
-          <div class="chips"><span>Diseño mecánico</span><span>Fatiga</span><span>Python</span><span>Mecanizado CNC</span></div>
-        </div>
-        <div class="gallery">
-          <figure><img src="img/estribo-pieza.jpg" alt="Estribo comercial que compraba el equipo" loading="lazy"><figcaption>Estribo comercial de referencia, el que comprábamos.</figcaption></figure>
-          <figure><img src="img/estribo-mecanizado.jpg" alt="Estribo de aluminio diseñado para el equipo" loading="lazy"><figcaption>Nuestro estribo.</figcaption></figure>
-          <figure><video class="tall" src="video/estribo-montado.mp4" poster="video/estribo-montado.jpg" controls muted playsinline preload="metadata"></video><figcaption>Estribo montado en la moto.</figcaption></figure>
-          <figure><video class="tall" src="video/estribo-moto.mp4" poster="video/estribo-moto.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>Detalle del estribo montado.</figcaption></figure>
-          <figure><video class="tall" src="video/estribo-comparacion.mp4" poster="video/estribo-comparacion.jpg" controls muted playsinline preload="metadata"></video><figcaption>Nuestro estribo junto a uno comercial.</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="project" id="motor-ktm">
-      <span class="when">2025 – 2026</span>
-      <h2>Reparación y mantenimiento de un motor de competición KTM</h2>
-      <p class="org">UPM MotoStudent Petrol</p>
-      <div class="body">
-        <div class="text">
-          <p>Reparación y mantenimiento del motor KTM 250 SX-F de la moto del equipo. Desmontamos el motor para revisarlo por dentro: cárter y rodamientos, cilindro, culata y distribución, caja de cambios, embrague, transmisión primaria y circuito de aceite.</p>
-          <p>A lo largo de la temporada hemos tenido varias roturas y averías en el motor, y cada una ha sido una reparación distinta. Eso nos ha obligado a aprender mucho sobre lo que pasa dentro de un motor de competición: cómo se desgasta, cómo falla y qué hay que revisar para que no vuelva a pasar.</p>
-          <p>Las limaduras en el tapón magnético y las marcas en la pared del cilindro son las pistas que te dicen qué ha pasado dentro antes de abrir nada más. Aprender a leerlas, seguir el manual de taller y volver a montar con los pares y holguras correctos es la parte del trabajo que más se parece a lo que hace un equipo de carreras de verdad.</p>
-          <div class="chips"><span>KTM 250 SX-F</span><span>Diagnóstico</span><span>Mantenimiento</span><span>Taller</span></div>
-        </div>
-        <div class="gallery">
-          <figure class="wide"><img src="img/motor-engranajes.jpg" alt="Engranajes de la transmisión primaria y la bomba de aceite del motor KTM" loading="lazy"><figcaption>Engranajes con la tapa lateral desmontada.</figcaption></figure>
-          <figure><img src="img/motor-cilindro.jpg" alt="Inspección de la pared del cilindro" loading="lazy"><figcaption>Inspección de la pared del cilindro.</figcaption></figure>
-          <figure><img src="img/motor-tapon.jpg" alt="Tapón magnético de vaciado con limaduras" loading="lazy"><figcaption>Tapón magnético con limaduras.</figcaption></figure>
-          <figure><img src="img/motor-carter-1.jpg" alt="Semicárter del motor KTM con los rodamientos" loading="lazy"><figcaption>Semicárter con los rodamientos a la vista.</figcaption></figure>
-          <figure><img src="img/motor-carter-2.jpg" alt="Otra vista del semicárter abierto" loading="lazy"><figcaption>Revisión del cárter abierto.</figcaption></figure>
-          <figure class="wide"><video src="video/motor-culata.mp4" poster="video/motor-culata.jpg" controls muted playsinline preload="metadata"></video><figcaption>Culata y distribución.</figcaption></figure>
-          <figure><video class="tall" src="video/motor-eje.mp4" poster="video/motor-eje.jpg" controls muted playsinline preload="metadata"></video><figcaption>Revisión de un eje de la caja.</figcaption></figure>
-          <figure><video class="tall" src="video/motor-embrague.mp4" poster="video/motor-embrague.jpg" controls muted playsinline preload="metadata"></video><figcaption>Revisión de la campana de embrague.</figcaption></figure>
-          <figure><img src="img/estribo-taller.jpg" alt="Taladrado de una pieza de aluminio en el taller" loading="lazy"><figcaption>Trabajo en el taller con piezas de la moto.</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="project" id="cam">
-      <span class="when">2026</span>
-      <h2>Del CAD al CNC: diseño, CAM y programación Fagor</h2>
-      <p class="org">Fabricación asistida por ordenador · UPM</p>
-      <div class="body">
-        <div class="text">
-          <p>Un proyecto completo de fabricación de una pieza, de principio a fin. Hicimos todo el CAD de la pieza, la preforma y la mordaza que la sujeta, y después preparamos la fabricación por dos caminos: el CAM en Fusion 360 y el programa CNC escrito a mano para un control Fagor.</p>
-          <p>En el CAM definimos cada operación (planeado, desbaste y acabado de la isla, cajeras, taladros, rebajes y chaflán) y simulamos las trayectorias. Las herramientas y las condiciones de corte las seleccionamos con las herramientas de Sandvik Coromant para el material de la pieza, y con ellas ajustamos avances y velocidades.</p>
-          <p>El programa Fagor lo escribimos entero en código G, con sus orígenes, cambios de herramienta y ciclos repetitivos, y lo comprobamos en el simulador.</p>
-          <p>Documentos: <a href="docs/programa-cnc-fagor.pdf">programa CNC por operaciones (PDF)</a> · <a href="docs/programa-fagor.nc">código Fagor (.nc)</a> · <a href="docs/datos-corte-planeado.pdf">datos de corte Sandvik, planeado (PDF)</a> · <a href="docs/datos-corte-cajeras.pdf">datos de corte Sandvik, cajeras (PDF)</a></p>
-          <div class="chips"><span>CAD</span><span>Fusion 360 CAM</span><span>Fagor</span><span>Código G</span><span>Sandvik Coromant</span><span>Utillajes</span></div>
-        </div>
-        <div class="gallery">
-          <figure class="wide"><img src="img/cam-brida.jpg" alt="Trayectorias de mecanizado de la pieza en Fusion 360" loading="lazy"><figcaption>Operaciones de la pieza en Fusion 360, del planeado al chaflán.</figcaption></figure>
-          <figure><img src="img/cam-plano-pieza.jpg" alt="Plano de la pieza del proyecto CNC" loading="lazy"><figcaption>Plano de la pieza.</figcaption></figure>
-          <figure><img src="img/cam-sandvik.jpg" alt="Hoja de datos de corte de Sandvik Coromant" loading="lazy"><figcaption>Selección de herramienta y datos de corte con Sandvik.</figcaption></figure>
-          <figure><img src="img/cam-simulacion.jpg" alt="Simulación de mecanizado en Fusion 360" loading="lazy"><figcaption>Simulación de las trayectorias.</figcaption></figure>
-          <figure><img src="img/cam-adaptativo.jpg" alt="Desbaste adaptativo configurado en Fusion 360" loading="lazy"><figcaption>Desbaste adaptativo del material restante.</figcaption></figure>
-          <figure><video class="tall" src="video/cam-croquis.mp4" poster="video/cam-croquis.jpg" controls muted playsinline preload="metadata"></video><figcaption>1. Croquis de la pieza en CAD.</figcaption></figure>
-          <figure><video class="tall" src="video/cam-modelo.mp4" poster="video/cam-modelo.jpg" controls muted playsinline preload="metadata"></video><figcaption>2. Modelo 3D de la pieza y el utillaje.</figcaption></figure>
-          <figure><video class="tall" src="video/cam-utillaje.mp4" poster="video/cam-utillaje.jpg" controls muted playsinline preload="metadata"></video><figcaption>3. Pieza y utillaje preparados para el CAM.</figcaption></figure>
-          <figure><video class="tall" src="video/cam-plano.mp4" poster="video/cam-plano.jpg" controls muted playsinline preload="metadata"></video><figcaption>4. Plano de fabricación.</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="project" id="rodadas">
-      <span class="when">2025 – 2026</span>
-      <h2>Rodadas y pruebas en pista</h2>
-      <p class="org">UPM MotoStudent Petrol</p>
-      <div class="body">
-        <div class="text">
-          <p>Las jornadas en circuito con la moto del equipo: preparación en el box, arranque y comprobaciones antes de salir y seguimiento desde el muro mientras rueda el piloto.</p>
-          <p>Es donde se ve si lo que has diseñado y montado en el taller aguanta de verdad, y donde salen los problemas que luego toca resolver.</p>
-          <div class="chips"><span>Pista</span><span>Puesta a punto</span><span>Trabajo en equipo</span></div>
-        </div>
-        <div class="gallery">
-          <figure class="wide"><img src="img/motostudent-equipo.jpg" alt="Parte del equipo UPM MotoStudent Petrol con la moto" loading="lazy"><figcaption>Con parte del equipo y la moto.</figcaption></figure>
-          <figure class="wide"><img src="img/motostudent-moto.jpg" alt="La moto del equipo UPM MotoStudent Petrol en el box" loading="lazy"><figcaption>La moto del equipo en el box.</figcaption></figure>
-          <figure><video class="tall" src="video/rodada-muro.mp4" poster="video/rodada-muro.jpg" controls muted playsinline preload="metadata"></video><figcaption>En el muro durante una jornada de pruebas.</figcaption></figure>
-          <figure><video class="tall" src="video/rodada-box.mp4" poster="video/rodada-box.jpg" controls muted playsinline preload="metadata"></video><figcaption>Preparando la moto en el box.</figcaption></figure>
-          <figure><video class="tall" src="video/rodada-arranque.mp4" poster="video/rodada-arranque.jpg" controls muted playsinline preload="metadata"></video><figcaption>Arranque y comprobaciones antes de salir.</figcaption></figure>
-          <figure><video class="tall" src="video/rodada-pista.mp4" poster="video/rodada-pista.jpg" controls muted playsinline preload="metadata"></video><figcaption>La moto rodando en pista.</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="project" id="escape">
-      <span class="when">2025 – 2026</span>
-      <h2>Fabricación del escape</h2>
-      <p class="org">UPM MotoStudent Petrol</p>
-      <div class="body">
-        <div class="text">
-          <p>Apoyo en la fabricación del escape de la moto del equipo, en el taller de la escuela: corte y amolado de los tramos de tubo, preparación de las uniones y soldadura.</p>
-          <p>Es trabajo de taller puro, pero me sirvió para entender cómo se traduce un diseño de escape en piezas reales y qué detalles del diseño facilitan o complican la fabricación.</p>
-          <div class="chips"><span>Taller</span><span>Soldadura MIG</span><span>Corte y amolado</span><span>Fabricación</span></div>
-        </div>
-        <div class="gallery">
-          <figure><img src="img/escape-amolado.jpg" alt="Amolado de un tramo de tubo del escape" loading="lazy"><figcaption>Amolado de un tramo de tubo.</figcaption></figure>
-          <figure><img src="img/escape-corte.jpg" alt="Corte de tubo con radial en el taller" loading="lazy"><figcaption>Corte de tubo.</figcaption></figure>
-          <figure class="wide"><img src="img/escape-soldadura.jpg" alt="Soldadura de un tramo del escape" loading="lazy"><figcaption>Soldadura de un tramo del escape.</figcaption></figure>
-          <figure><video class="tall" src="video/escape-moto.mp4" poster="video/escape-moto.jpg" controls muted playsinline preload="metadata"></video><figcaption>El escape montado en la moto.</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="project" id="casa-termica">
-      <span class="when">Ensayo</span>
-      <h2>Casa térmica: conducción en paredes compuestas</h2>
-      <p class="org">Transmisión de calor · UPM</p>
-      <div class="body">
-        <div class="text">
-          <p>Ensayo en grupo sobre conducción en régimen estacionario. Una fuente de calor dentro de una caja cerrada calienta cuatro paredes distintas: vidrio, pladur y dos paredes compuestas de poliespán, madera y cámara de aire.</p>
-          <p>Con termopares a ambos lados de cada capa medimos las temperaturas hasta llegar al régimen estacionario y, a partir de ellas, calculamos el flujo de calor, la conductividad de cada material, los coeficientes de convección y el coeficiente global de cada pared, siempre con su incertidumbre.</p>
-          <p>Lo interesante fue ver cuánto pesa cada capa en el aislamiento: el poliespán, con una conductividad del orden de 0,02 W/(m·K), se lleva casi todo el salto de temperatura, mientras que en la madera de al lado apenas cae medio grado.</p>
-          <div class="chips"><span>Termopares</span><span>Conducción</span><span>Convección</span><span>Incertidumbre</span></div>
-        </div>
-        <div class="gallery">
-          <figure><img src="img/casa-termica-montaje.jpg" alt="Caja con la fuente de calor y las cuatro paredes de ensayo" loading="lazy"><figcaption>Montaje con las cuatro paredes.</figcaption></figure>
-          <figure><img src="img/casa-termica-medidas.jpg" alt="Medidores de temperatura con termopares durante el ensayo" loading="lazy"><figcaption>Lectura de temperaturas en régimen estacionario.</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="project" id="fotoelasticidad">
-      <span class="when">Ensayo</span>
-      <h2>Fotoelasticidad</h2>
-      <p class="org">Ensayo de fotoelasticidad · UPM</p>
-      <div class="body">
-        <div class="text">
-          <p>Ensayo con un polariscopio. Una probeta de material birrefringente con un agujero central se carga a flexión y, con luz polarizada, el campo de tensiones se hace visible como franjas de colores.</p>
-          <p>Al aumentar la carga aparecen más franjas isocromáticas y se agrupan alrededor del agujero y de los apoyos, que es justo donde se concentran las tensiones. Es la forma más directa que he visto de comprobar a simple vista lo que luego calculas con un factor de concentración o con elementos finitos.</p>
-          <div class="chips"><span>Fotoelasticidad</span><span>Concentración de tensiones</span><span>Ensayo experimental</span></div>
-        </div>
-        <div class="gallery">
-          <figure class="wide"><video src="video/fotoelasticidad.mp4" poster="video/fotoelasticidad.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>Franjas isocromáticas al cargar la probeta.</figcaption></figure>
-          <figure class="wide"><video src="video/fotoelasticidad-ensayo.mp4" poster="video/fotoelasticidad-ensayo.jpg" controls muted playsinline preload="metadata"></video><figcaption>El ensayo completo, con la explicación del fundamento.</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="project" id="gopro">
-      <span class="when">DAO</span>
-      <h2>Soporte para GoPro</h2>
-      <p class="org">Dibujo asistido por ordenador · UPM</p>
-      <div class="body">
-        <div class="text">
-          <p>Trabajo de la asignatura de DAO: modelar en CAD un soporte de GoPro real y sacar sus planos. Empezamos midiendo la pieza física, acotando sobre fotos, y a partir de esas medidas levantamos el modelo y los planos de cada componente.</p>
-          <p>Por ahora están las medidas y uno de los planos; iré subiendo el modelo completo.</p>
-          <div class="chips"><span>DAO</span><span>CAD</span><span>Planos</span><span>Acotación</span></div>
-        </div>
-        <div class="gallery">
-          <figure><img src="img/gopro-medidas-1.jpg" alt="Toma de medidas del soporte de GoPro sobre una foto" loading="lazy"><figcaption>Toma de medidas.</figcaption></figure>
-          <figure><img src="img/gopro-medidas-2.jpg" alt="Cotas del soporte de GoPro" loading="lazy"><figcaption>Cotas del soporte.</figcaption></figure>
-          <figure class="wide"><video class="tall" src="video/gopro-plano.mp4" poster="video/gopro-plano.jpg" controls muted playsinline preload="metadata"></video><figcaption>Plano de una de las piezas.</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="project" id="kart">
-      <span class="when">desde 2023</span>
-      <h2>Restauración de un kart de competición</h2>
-      <p class="org">Proyecto personal</p>
-      <div class="body">
-        <div class="text">
-          <p>Un kart de competición de los años 2000 que estoy devolviendo a pista por mi cuenta, revisando el chasis, los mandos, el freno y la transmisión, y diseñando en CAD las piezas que hay que rehacer.</p>
-          <p>Las piezas que ya no se encuentran las fabrico o las adapto, con soldadura MIG cuando hace falta, y ajusto holguras y tolerancias para que todo vuelva a trabajar como debe. Es donde más he aprendido de taller: medir, desmontar, entender por qué algo falla y arreglarlo con lo que hay.</p>
-          <div class="chips"><span>Taller</span><span>Soldadura MIG</span><span>Fabricación a medida</span><span>Puesta a punto</span></div>
-        </div>
-        <div class="gallery">
-          <figure><video class="tall" src="video/kart-vista.mp4" poster="video/kart-vista.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>El kart en el taller de casa.</figcaption></figure>
-          <figure><video class="tall" src="video/kart-freno-1.mp4" poster="video/kart-freno-1.jpg" controls muted playsinline preload="metadata"></video><figcaption>Revisión del sistema de freno.</figcaption></figure>
-          <figure><video class="tall" src="video/kart-freno-2.mp4" poster="video/kart-freno-2.jpg" controls muted playsinline preload="metadata"></video><figcaption>Montaje del freno en el chasis.</figcaption></figure>
-          <figure><video class="tall" src="video/kart-bomba.mp4" poster="video/kart-bomba.jpg" controls muted playsinline preload="metadata"></video><figcaption>Bomba de freno y varillaje.</figcaption></figure>
-          <figure><video class="tall" src="video/kart-medida.mp4" poster="video/kart-medida.jpg" controls muted playsinline preload="metadata"></video><figcaption>Midiendo una pieza para modelarla en CAD.</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
-    <article class="project" id="ema">
-      <span class="when">julio 2024</span>
-      <h2>Mecánica básica de motocicletas</h2>
-      <p class="org">EMA Competición</p>
-      <div class="body">
-        <div class="text">
-          <p>Formación práctica en taller con el equipo de EMA Competición, antes de entrar en MotoStudent. Fue mi primer contacto serio con una moto de competición por dentro, y mucho de lo que aprendí ahí lo uso ahora en el equipo.</p>
-          <ul>
-            <li>Montaje completo de la moto e integración de sistemas: colocación del motor, recorrido del cableado y cómo la distribución de los componentes y sus interferencias afectan a la dinámica.</li>
-            <li>Montaje y desmontaje de neumáticos en la llanta y equilibrado de ruedas para evitar vibraciones y asegurar la estabilidad en pista.</li>
-            <li>Inspección y mantenimiento de motores de dos y cuatro tiempos: diagnóstico de fallos habituales, desgaste de componentes y mantenimiento preventivo.</li>
-          </ul>
-          <div class="chips"><span>Mecánica de motos</span><span>Motores 2T y 4T</span><span>Equilibrado</span><span>Diagnóstico</span></div>
-        </div>
-        <div class="gallery">
-          <figure class="wide"><img src="img/ema-equilibrado.jpg" alt="Equilibrado de una rueda de moto de competición" loading="lazy"><figcaption>Equilibrado de rueda.</figcaption></figure>
-          <figure><img src="img/ema-montaje.jpg" alt="Montaje de una moto en el taller de EMA Competición" loading="lazy"><figcaption>Montaje e integración.</figcaption></figure>
-          <figure><img src="img/ema-motor.jpg" alt="Mantenimiento de un motor de moto" loading="lazy"><figcaption>Mantenimiento de motor.</figcaption></figure>
-        </div>
-      </div>
-    </article>
-
+  <main>
+<section class="proj has-bg" id="coche-rc">
+  <div class="bgwrap" aria-hidden="true"><video class="bg" data-src="video/bg-coche-rc.mp4" poster="video/bg-coche-rc.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video></div>
+  <div class="proj-grid">
+    <aside class="rail left"><figure class="vclip reveal from-left"><video class="clip" data-src="video/rc-pruebas.mp4" poster="video/rc-pruebas.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Primeras pruebas de conducción.</span><span class="l-en">First driving tests.</span></figcaption></figure></aside>
+    <div class="content">
+      <header class="reveal">
+        <span class="when"><span class="l-es">oct 2024 – ago 2025</span><span class="l-en">Oct 2024 – Aug 2025</span></span>
+        <h2><span class="l-es">Coche RC de UPM Racing</span><span class="l-en">UPM Racing RC car</span></h2>
+        <p class="org"><span class="l-es">Formula Student Academy · UPM Racing</span><span class="l-en">Formula Student Academy · UPM Racing</span></p>
+      </header>
+      <div class="text reveal l-es"><p>Un coche radiocontrolado diseñado, fabricado y probado en equipo dentro de la academia de Formula Student. Hicimos el ciclo completo, desde el concepto hasta la fabricación, con la vista puesta en que fuera adaptable, rápido y seguro.</p>
+<ul><li>Suspensión trasera con juntas cardan: un único eje motriz y, aun así, movimiento vertical independiente en cada rueda para mejorar la tracción.</li><li>Módulo de dirección propio, con su geometría de suspensión, integrado en la parte delantera del chasis.</li><li>Electrónica y control modulares con Arduino y Bluetooth, con un protocolo de seguridad por etapas (TSMS, Ready To Drive y Motor On).</li><li>Piezas impresas en 3D en PLA y ABS según la función de cada una, fabricadas con el FabLab de la ETSIDI.</li></ul>
+<p>Mi parte estuvo en el diseño en CAD y la validación por elementos finitos de la suspensión, la disposición de la transmisión trasera con junta cardan y la integración de la electrónica. Al final defendimos el diseño ante ingenieros de la industria.</p>
+<p>La electrónica la monté yo: un Arduino que recibe las órdenes por Bluetooth desde una aplicación en la tableta, un driver IBT-2 para el motor de tracción, un servo para la dirección y un pack de baterías de litio, todo sobre soportes impresos.</p>
+<p>Del estudio de los ángulos de la junta cardan salió después un pequeño programa que dibuja el layout y los ángulos. Lo convertí en el <a href="../diseno-mecanico/junta-cardan/">simulador de doble junta cardan</a> de esta web.</p><div class="chips"><span>CAD</span><span>FEA</span><span>Juntas cardan</span><span>Arduino</span><span>Impresión 3D</span><span>Trabajo en equipo</span></div></div>
+      <div class="text reveal l-en"><p>A radio controlled car designed, built and tested as a team in the Formula Student academy. We went through the whole cycle, from concept to manufacturing, aiming for a car that was adaptable, fast and safe.</p>
+<ul><li>Rear suspension with universal joints: a single driven axle and still independent vertical travel at each wheel for better traction.</li><li>Our own steering module, with its suspension geometry, built into the front of the chassis.</li><li>Modular electronics and control with Arduino and Bluetooth, with a staged safety protocol (TSMS, Ready To Drive and Motor On).</li><li>Parts printed in 3D in PLA or ABS depending on their function, made with the ETSIDI FabLab.</li></ul>
+<p>My part was the CAD design and finite element validation of the suspension, the layout of the rear drivetrain with the universal joint and the integration of the electronics. At the end we defended the design in front of engineers from industry.</p>
+<p>I built the electronics myself: an Arduino that receives commands over Bluetooth from a tablet app, an IBT-2 driver for the drive motor, a servo for the steering and a lithium battery pack, all on printed mounts.</p>
+<p>The study of the universal joint angles later turned into a small program that draws the layout and the angles. I made it into the <a href="../diseno-mecanico/junta-cardan/">double universal joint simulator</a> on this site.</p><div class="chips"><span>CAD</span><span>FEA</span><span>Universal joints</span><span>Arduino</span><span>3D printing</span><span>Teamwork</span></div></div>
+      
+      <div class="gallery"><figure class="reveal"><img src="img/rc-cad.jpg" alt="Modelo completo en CAD." loading="lazy"><figcaption><span class="l-es">Modelo completo en CAD.</span><span class="l-en">Full CAD model.</span></figcaption></figure><figure class="reveal"><img src="img/rc-electronica.jpg" alt="Electrónica y control por Bluetooth." loading="lazy"><figcaption><span class="l-es">Electrónica y control por Bluetooth.</span><span class="l-en">Electronics and Bluetooth control.</span></figcaption></figure><figure class="reveal"><img src="img/rc-render-entorno.jpg" alt="Render final del prototipo." loading="lazy"><figcaption><span class="l-es">Render final del prototipo.</span><span class="l-en">Final render of the prototype.</span></figcaption></figure><figure class="reveal"><img src="img/rc-piezas-impresas.jpg" alt="Dirección de piñón y cremallera lista para imprimir." loading="lazy"><figcaption><span class="l-es">Dirección de piñón y cremallera lista para imprimir.</span><span class="l-en">Rack and pinion steering ready to print.</span></figcaption></figure><figure class="reveal"><img src="img/rc-equipo.jpg" alt="El coche terminado, el día de la presentación." loading="lazy"><figcaption><span class="l-es">El coche terminado, el día de la presentación.</span><span class="l-en">The finished car on presentation day.</span></figcaption></figure></div>
+    </div>
+    <aside class="rail right"><figure class="vclip reveal from-right"><video class="clip" data-src="video/rc-giro.mp4" poster="video/rc-giro.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Giro con la dirección propia.</span><span class="l-en">Turning with our own steering.</span></figcaption></figure></aside>
+  </div>
+</section>
+<section class="proj has-bg" id="admision">
+  <div class="bgwrap" aria-hidden="true"><video class="bg" data-src="video/bg-admision.mp4" poster="video/bg-admision.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video></div>
+  <div class="proj-grid">
+    <aside class="rail left"><figure class="vclip reveal from-left"><video class="clip" data-src="video/admision-cad.mp4" poster="video/admision-cad.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Recorrido por el modelo CAD de la moto.</span><span class="l-en">A walk through the CAD model of the bike.</span></figcaption></figure></aside>
+    <div class="content">
+      <header class="reveal">
+        <span class="when"><span class="l-es">2025 – 2027</span><span class="l-en">2025 – 2027</span></span>
+        <h2><span class="l-es">Sistema de admisión</span><span class="l-en">Intake system</span></h2>
+        <p class="org"><span class="l-es">UPM MotoStudent Petrol</span><span class="l-en">UPM MotoStudent Petrol</span></p>
+      </header>
+      <div class="text reveal l-es"><p>Desarrollo del sistema de admisión de la moto del equipo, integrado en el modelo CAD de la moto completa junto al chasis y el resto de sistemas.</p>
+<p>Es un proyecto confidencial hasta la competición de MotoStudent en MotorLand, en octubre de 2027, así que por ahora solo puedo enseñar este vídeo. Después de la carrera contaré el diseño completo.</p><div class="chips"><span>Admisión</span><span>CAD</span><span>Integración</span></div></div>
+      <div class="text reveal l-en"><p>Development of the intake system of the team bike, integrated into the CAD model of the complete bike together with the chassis and the other systems.</p>
+<p>The project is confidential until the MotoStudent competition at MotorLand in October 2027, so for now this video is all I can show. After the race I will explain the full design.</p><div class="chips"><span>Intake</span><span>CAD</span><span>Integration</span></div></div>
+      
+      
+    </div>
+    <aside class="rail right"></aside>
+  </div>
+</section>
+<section class="proj has-bg" id="estribo">
+  <div class="bgwrap" aria-hidden="true"><video class="bg" data-src="video/bg-estribo.mp4" poster="video/bg-estribo.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video></div>
+  <div class="proj-grid">
+    <aside class="rail left"><figure class="vclip reveal from-left"><video class="clip" data-src="video/estribo-montado.mp4" poster="video/estribo-montado.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Estribo montado en la moto.</span><span class="l-en">Footpeg fitted on the bike.</span></figcaption></figure><figure class="vclip reveal from-left"><video class="clip" data-src="video/estribo-comparacion.mp4" poster="video/estribo-comparacion.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Nuestro estribo junto a uno comercial.</span><span class="l-en">Our footpeg next to a commercial one.</span></figcaption></figure></aside>
+    <div class="content">
+      <header class="reveal">
+        <span class="when"><span class="l-es">2025 – 2026</span><span class="l-en">2025 – 2026</span></span>
+        <h2><span class="l-es">Estribos de aluminio mecanizado</span><span class="l-en">Machined aluminium footpegs</span></h2>
+        <p class="org"><span class="l-es">UPM MotoStudent Petrol</span><span class="l-en">UPM MotoStudent Petrol</span></p>
+      </header>
+      <div class="text reveal l-es"><p>Los estribos de la moto, diseñados desde cero para sustituir a los que el equipo compraba. Los dimensioné a flexión, para el caso de levantar la moto apoyándose en ellos, y a impacto en caída, con un pequeño programa en Python de cálculo a fatiga que más tarde se convirtió en el <a href="../diseno-mecanico/calculo-ejes/">Ultimate Shaft Solver</a>.</p>
+<p>El cálculo mostró que sobraba material, así que fui quitándolo paso a paso, comprobando vibraciones y fatiga y sin perder de vista que la pieza siguiera siendo fácil de mecanizar. El resultado pesa hasta un 60 % menos que los estribos comerciales y ahora el equipo los fabrica en su propia CNC.</p>
+<p>Estamos preparando un documento completo con el diseño y las simulaciones.</p><div class="chips"><span>Diseño mecánico</span><span>Fatiga</span><span>Python</span><span>Mecanizado CNC</span></div></div>
+      <div class="text reveal l-en"><p>The footpegs of the bike, designed from scratch to replace the ones the team used to buy. I sized them for bending, for when someone lifts the bike by standing on them, and for impact in a crash, with a small Python fatigue program that later became the <a href="../diseno-mecanico/calculo-ejes/">Ultimate Shaft Solver</a>.</p>
+<p>The calculation showed there was material to spare, so I removed it step by step, checking vibration and fatigue and keeping the part easy to machine. The result weighs up to 60 % less than the commercial footpegs, and the team now makes them on its own CNC.</p>
+<p>We are preparing a full document with the design and the simulations.</p><div class="chips"><span>Mechanical design</span><span>Fatigue</span><span>Python</span><span>CNC machining</span></div></div>
+      
+      <div class="gallery"><figure class="reveal"><img src="img/estribo-pieza.jpg" alt="Estribo comercial de referencia, el que comprábamos." loading="lazy"><figcaption><span class="l-es">Estribo comercial de referencia, el que comprábamos.</span><span class="l-en">The commercial reference footpeg we used to buy.</span></figcaption></figure><figure class="reveal"><img src="img/estribo-mecanizado.jpg" alt="Nuestro estribo." loading="lazy"><figcaption><span class="l-es">Nuestro estribo.</span><span class="l-en">Our footpeg.</span></figcaption></figure></div>
+    </div>
+    <aside class="rail right"><figure class="vclip reveal from-right"><video class="clip" data-src="video/estribo-moto.mp4" poster="video/estribo-moto.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Detalle del estribo montado.</span><span class="l-en">Close up of the fitted footpeg.</span></figcaption></figure></aside>
+  </div>
+</section>
+<section class="proj has-bg" id="motor-ktm">
+  <div class="bgwrap" aria-hidden="true"><video class="bg" data-src="video/bg-motor-ktm.mp4" poster="video/bg-motor-ktm.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video></div>
+  <div class="proj-grid">
+    <aside class="rail left"><figure class="vclip reveal from-left"><video class="clip" data-src="video/motor-eje.mp4" poster="video/motor-eje.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Revisión de un eje de la caja.</span><span class="l-en">Checking a gearbox shaft.</span></figcaption></figure></aside>
+    <div class="content">
+      <header class="reveal">
+        <span class="when"><span class="l-es">2025 – 2026</span><span class="l-en">2025 – 2026</span></span>
+        <h2><span class="l-es">Reparación y mantenimiento de un motor de competición KTM</span><span class="l-en">Repair and maintenance of a KTM racing engine</span></h2>
+        <p class="org"><span class="l-es">UPM MotoStudent Petrol</span><span class="l-en">UPM MotoStudent Petrol</span></p>
+      </header>
+      <div class="text reveal l-es"><p>Reparación y mantenimiento del motor KTM 250 SX-F de la moto del equipo. Desmontamos el motor para revisarlo por dentro: cárter y rodamientos, cilindro, culata y distribución, caja de cambios, embrague, transmisión primaria y circuito de aceite.</p>
+<p>A lo largo de la temporada hemos tenido varias roturas y averías en el motor, y cada una ha sido una reparación distinta. Eso nos ha obligado a aprender mucho sobre lo que pasa dentro de un motor de competición: cómo se desgasta, cómo falla y qué hay que revisar para que no vuelva a pasar.</p>
+<p>Las limaduras en el tapón magnético y las marcas en la pared del cilindro son las pistas que te dicen qué ha pasado dentro antes de abrir nada más. Aprender a leerlas, seguir el manual de taller y volver a montar con los pares y holguras correctos es la parte del trabajo que más se parece a lo que hace un equipo de carreras de verdad.</p><div class="chips"><span>KTM 250 SX-F</span><span>Diagnóstico</span><span>Mantenimiento</span><span>Taller</span></div></div>
+      <div class="text reveal l-en"><p>Repair and maintenance of the KTM 250 SX-F engine of the team bike. We took the engine apart to check it inside: crankcase and bearings, cylinder, head and valve train, gearbox, clutch, primary drive and oil circuit.</p>
+<p>During the season we have had several failures and breakages, and each one was a different repair. That forced us to learn a lot about what happens inside a racing engine: how it wears, how it fails and what has to be checked so it does not happen again.</p>
+<p>Metal shavings on the magnetic plug and marks on the cylinder wall are the clues that tell you what happened inside before opening anything else. Learning to read them, following the workshop manual and reassembling with the right torques and clearances is the part of the job closest to what a real race team does.</p><div class="chips"><span>KTM 250 SX-F</span><span>Diagnosis</span><span>Maintenance</span><span>Workshop</span></div></div>
+      <figure class="hclip reveal grow"><video class="clip" data-src="video/motor-culata.mp4" poster="video/motor-culata.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Culata y distribución.</span><span class="l-en">Cylinder head and valve train.</span></figcaption></figure>
+      <div class="gallery"><figure class="reveal"><img src="img/motor-engranajes.jpg" alt="Engranajes con la tapa lateral desmontada." loading="lazy"><figcaption><span class="l-es">Engranajes con la tapa lateral desmontada.</span><span class="l-en">Gears with the side cover removed.</span></figcaption></figure><figure class="reveal"><img src="img/motor-cilindro.jpg" alt="Inspección de la pared del cilindro." loading="lazy"><figcaption><span class="l-es">Inspección de la pared del cilindro.</span><span class="l-en">Inspecting the cylinder wall.</span></figcaption></figure><figure class="reveal"><img src="img/motor-tapon.jpg" alt="Tapón magnético con limaduras." loading="lazy"><figcaption><span class="l-es">Tapón magnético con limaduras.</span><span class="l-en">Magnetic plug with metal shavings.</span></figcaption></figure><figure class="reveal"><img src="img/motor-carter-1.jpg" alt="Semicárter con los rodamientos a la vista." loading="lazy"><figcaption><span class="l-es">Semicárter con los rodamientos a la vista.</span><span class="l-en">Crankcase half with the bearings exposed.</span></figcaption></figure><figure class="reveal"><img src="img/motor-carter-2.jpg" alt="Revisión del cárter abierto." loading="lazy"><figcaption><span class="l-es">Revisión del cárter abierto.</span><span class="l-en">Checking the open crankcase.</span></figcaption></figure><figure class="reveal"><img src="img/estribo-taller.jpg" alt="Trabajo en el taller con piezas de la moto." loading="lazy"><figcaption><span class="l-es">Trabajo en el taller con piezas de la moto.</span><span class="l-en">Workshop work on bike parts.</span></figcaption></figure></div>
+    </div>
+    <aside class="rail right"><figure class="vclip reveal from-right"><video class="clip" data-src="video/motor-embrague.mp4" poster="video/motor-embrague.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Revisión de la campana de embrague.</span><span class="l-en">Checking the clutch basket.</span></figcaption></figure></aside>
+  </div>
+</section>
+<section class="proj has-bg" id="cam">
+  <div class="bgwrap" aria-hidden="true"><video class="bg" data-src="video/bg-cam.mp4" poster="video/bg-cam.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video></div>
+  <div class="proj-grid">
+    <aside class="rail left"><figure class="vclip reveal from-left"><video class="clip" data-src="video/cam-croquis.mp4" poster="video/cam-croquis.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">1. Croquis de la pieza en CAD.</span><span class="l-en">1. Part sketch in CAD.</span></figcaption></figure><figure class="vclip reveal from-left"><video class="clip" data-src="video/cam-utillaje.mp4" poster="video/cam-utillaje.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">3. Pieza y utillaje preparados para el CAM.</span><span class="l-en">3. Part and fixture ready for CAM.</span></figcaption></figure></aside>
+    <div class="content">
+      <header class="reveal">
+        <span class="when"><span class="l-es">2026</span><span class="l-en">2026</span></span>
+        <h2><span class="l-es">Del CAD al CNC: diseño, CAM y programación Fagor</span><span class="l-en">From CAD to CNC: design, CAM and Fagor programming</span></h2>
+        <p class="org"><span class="l-es">Fabricación asistida por ordenador · UPM</span><span class="l-en">Computer aided manufacturing · UPM</span></p>
+      </header>
+      <div class="text reveal l-es"><p>Un proyecto completo de fabricación de una pieza, de principio a fin. Hicimos todo el CAD de la pieza, la preforma y la mordaza que la sujeta, y después preparamos la fabricación por dos caminos: el CAM en Fusion 360 y el programa CNC escrito a mano para un control Fagor.</p>
+<p>En el CAM definimos cada operación (planeado, desbaste y acabado de la isla, cajeras, taladros, rebajes y chaflán) y simulamos las trayectorias. Las herramientas y las condiciones de corte las seleccionamos con las herramientas de Sandvik Coromant para el material de la pieza, y con ellas ajustamos avances y velocidades.</p>
+<p>El programa Fagor lo escribimos entero en código G, con sus orígenes, cambios de herramienta y ciclos repetitivos, y lo comprobamos en el simulador.</p>
+<p>Documentos: <a href="docs/programa-cnc-fagor.pdf">programa CNC por operaciones (PDF)</a> · <a href="docs/programa-fagor.nc">código Fagor (.nc)</a> · <a href="docs/datos-corte-planeado.pdf">datos de corte Sandvik, planeado (PDF)</a> · <a href="docs/datos-corte-cajeras.pdf">datos de corte Sandvik, cajeras (PDF)</a></p><div class="chips"><span>CAD</span><span>Fusion 360 CAM</span><span>Fagor</span><span>Código G</span><span>Sandvik Coromant</span><span>Utillajes</span></div></div>
+      <div class="text reveal l-en"><p>A complete manufacturing project for one part, from start to finish. We did all the CAD of the part, the stock and the vice jaws that hold it, and then prepared manufacturing in two ways: CAM in Fusion 360 and a CNC program written by hand for a Fagor control.</p>
+<p>In CAM we defined every operation (facing, roughing and finishing of the island, pockets, holes, side steps and chamfer) and simulated the toolpaths. We chose the tools and cutting conditions with Sandvik Coromant tools for the part material and used them to set feeds and speeds.</p>
+<p>We wrote the whole Fagor program in G code, with its work offsets, tool changes and repeat cycles, and checked it in the simulator.</p>
+<p>Documents: <a href="docs/programa-cnc-fagor.pdf">CNC program by operation (PDF, Spanish)</a> · <a href="docs/programa-fagor.nc">Fagor code (.nc)</a> · <a href="docs/datos-corte-planeado.pdf">Sandvik cutting data, facing (PDF)</a> · <a href="docs/datos-corte-cajeras.pdf">Sandvik cutting data, pockets (PDF)</a></p><div class="chips"><span>CAD</span><span>Fusion 360 CAM</span><span>Fagor</span><span>G code</span><span>Sandvik Coromant</span><span>Fixtures</span></div></div>
+      
+      <div class="gallery"><figure class="reveal"><img src="img/cam-brida.jpg" alt="Operaciones de la pieza en Fusion 360, del planeado al chaflán." loading="lazy"><figcaption><span class="l-es">Operaciones de la pieza en Fusion 360, del planeado al chaflán.</span><span class="l-en">Part operations in Fusion 360, from facing to chamfer.</span></figcaption></figure><figure class="reveal"><img src="img/cam-plano-pieza.jpg" alt="Plano de la pieza." loading="lazy"><figcaption><span class="l-es">Plano de la pieza.</span><span class="l-en">Part drawing.</span></figcaption></figure><figure class="reveal"><img src="img/cam-sandvik.jpg" alt="Selección de herramienta y datos de corte con Sandvik." loading="lazy"><figcaption><span class="l-es">Selección de herramienta y datos de corte con Sandvik.</span><span class="l-en">Tool selection and cutting data with Sandvik.</span></figcaption></figure><figure class="reveal"><img src="img/cam-simulacion.jpg" alt="Simulación de las trayectorias." loading="lazy"><figcaption><span class="l-es">Simulación de las trayectorias.</span><span class="l-en">Toolpath simulation.</span></figcaption></figure><figure class="reveal"><img src="img/cam-adaptativo.jpg" alt="Desbaste adaptativo del material restante." loading="lazy"><figcaption><span class="l-es">Desbaste adaptativo del material restante.</span><span class="l-en">Adaptive roughing of the remaining stock.</span></figcaption></figure></div>
+    </div>
+    <aside class="rail right"><figure class="vclip reveal from-right"><video class="clip" data-src="video/cam-modelo.mp4" poster="video/cam-modelo.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">2. Modelo 3D de la pieza y el utillaje.</span><span class="l-en">2. 3D model of the part and fixture.</span></figcaption></figure><figure class="vclip reveal from-right"><video class="clip" data-src="video/cam-plano.mp4" poster="video/cam-plano.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">4. Plano de fabricación.</span><span class="l-en">4. Manufacturing drawing.</span></figcaption></figure></aside>
+  </div>
+</section>
+<section class="proj has-bg" id="rodadas">
+  <div class="bgwrap" aria-hidden="true"><video class="bg" data-src="video/bg-rodadas.mp4" poster="video/bg-rodadas.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video></div>
+  <div class="proj-grid">
+    <aside class="rail left"><figure class="vclip reveal from-left"><video class="clip" data-src="video/rodada-muro.mp4" poster="video/rodada-muro.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">En el muro durante una jornada de pruebas.</span><span class="l-en">On the pit wall during a test day.</span></figcaption></figure><figure class="vclip reveal from-left"><video class="clip" data-src="video/rodada-arranque.mp4" poster="video/rodada-arranque.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Arranque y comprobaciones antes de salir.</span><span class="l-en">Start up and checks before going out.</span></figcaption></figure></aside>
+    <div class="content">
+      <header class="reveal">
+        <span class="when"><span class="l-es">2025 – 2026</span><span class="l-en">2025 – 2026</span></span>
+        <h2><span class="l-es">Rodadas y pruebas en pista</span><span class="l-en">Track days and testing</span></h2>
+        <p class="org"><span class="l-es">UPM MotoStudent Petrol</span><span class="l-en">UPM MotoStudent Petrol</span></p>
+      </header>
+      <div class="text reveal l-es"><p>Las jornadas en circuito con la moto del equipo: preparación en el box, arranque y comprobaciones antes de salir y seguimiento desde el muro mientras rueda el piloto.</p>
+<p>Es donde se ve si lo que has diseñado y montado en el taller aguanta de verdad, y donde salen los problemas que luego toca resolver.</p><div class="chips"><span>Pista</span><span>Puesta a punto</span><span>Trabajo en equipo</span></div></div>
+      <div class="text reveal l-en"><p>Days at the circuit with the team bike: preparation in the garage, start up and checks before going out, and following the rider from the pit wall.</p>
+<p>This is where you find out whether what you designed and built in the workshop really holds up, and where the problems you then have to solve show up.</p><div class="chips"><span>Track</span><span>Setup</span><span>Teamwork</span></div></div>
+      
+      <div class="gallery"><figure class="reveal"><img src="img/motostudent-equipo.jpg" alt="Con parte del equipo y la moto." loading="lazy"><figcaption><span class="l-es">Con parte del equipo y la moto.</span><span class="l-en">With part of the team and the bike.</span></figcaption></figure><figure class="reveal"><img src="img/motostudent-moto.jpg" alt="La moto del equipo en el box." loading="lazy"><figcaption><span class="l-es">La moto del equipo en el box.</span><span class="l-en">The team bike in the garage.</span></figcaption></figure></div>
+    </div>
+    <aside class="rail right"><figure class="vclip reveal from-right"><video class="clip" data-src="video/rodada-box.mp4" poster="video/rodada-box.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Preparando la moto en el box.</span><span class="l-en">Preparing the bike in the garage.</span></figcaption></figure><figure class="vclip reveal from-right"><video class="clip" data-src="video/rodada-pista.mp4" poster="video/rodada-pista.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">La moto rodando en pista.</span><span class="l-en">The bike out on track.</span></figcaption></figure></aside>
+  </div>
+</section>
+<section class="proj has-bg" id="escape">
+  <div class="bgwrap" aria-hidden="true"><video class="bg" data-src="video/bg-escape.mp4" poster="video/bg-escape.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video></div>
+  <div class="proj-grid">
+    <aside class="rail left"><figure class="vclip reveal from-left"><video class="clip" data-src="video/escape-moto.mp4" poster="video/escape-moto.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">El escape montado en la moto.</span><span class="l-en">The exhaust fitted on the bike.</span></figcaption></figure></aside>
+    <div class="content">
+      <header class="reveal">
+        <span class="when"><span class="l-es">2025 – 2026</span><span class="l-en">2025 – 2026</span></span>
+        <h2><span class="l-es">Fabricación del escape</span><span class="l-en">Exhaust manufacturing</span></h2>
+        <p class="org"><span class="l-es">UPM MotoStudent Petrol</span><span class="l-en">UPM MotoStudent Petrol</span></p>
+      </header>
+      <div class="text reveal l-es"><p>Apoyo en la fabricación del escape de la moto del equipo, en el taller de la escuela: corte y amolado de los tramos de tubo, preparación de las uniones y soldadura.</p>
+<p>Es trabajo de taller puro, pero me sirvió para entender cómo se traduce un diseño de escape en piezas reales y qué detalles del diseño facilitan o complican la fabricación.</p><div class="chips"><span>Taller</span><span>Soldadura MIG</span><span>Corte y amolado</span><span>Fabricación</span></div></div>
+      <div class="text reveal l-en"><p>Support in manufacturing the exhaust of the team bike in the school workshop: cutting and grinding the tube sections, preparing the joints and welding.</p>
+<p>It is pure workshop work, but it showed me how an exhaust design turns into real parts and which design details make manufacturing easier or harder.</p><div class="chips"><span>Workshop</span><span>MIG welding</span><span>Cutting and grinding</span><span>Manufacturing</span></div></div>
+      
+      <div class="gallery"><figure class="reveal"><img src="img/escape-amolado.jpg" alt="Amolado de un tramo de tubo." loading="lazy"><figcaption><span class="l-es">Amolado de un tramo de tubo.</span><span class="l-en">Grinding a tube section.</span></figcaption></figure><figure class="reveal"><img src="img/escape-corte.jpg" alt="Corte de tubo." loading="lazy"><figcaption><span class="l-es">Corte de tubo.</span><span class="l-en">Cutting tube.</span></figcaption></figure><figure class="reveal"><img src="img/escape-soldadura.jpg" alt="Soldadura de un tramo del escape." loading="lazy"><figcaption><span class="l-es">Soldadura de un tramo del escape.</span><span class="l-en">Welding an exhaust section.</span></figcaption></figure></div>
+    </div>
+    <aside class="rail right"></aside>
+  </div>
+</section>
+<section class="proj no-rails" id="casa-termica">
+  
+  <div class="proj-grid">
+    <aside class="rail left"></aside>
+    <div class="content">
+      <header class="reveal">
+        <span class="when"><span class="l-es">Ensayo</span><span class="l-en">Test</span></span>
+        <h2><span class="l-es">Casa térmica: conducción en paredes compuestas</span><span class="l-en">Thermal house: conduction through composite walls</span></h2>
+        <p class="org"><span class="l-es">Transmisión de calor · UPM</span><span class="l-en">Heat transfer · UPM</span></p>
+      </header>
+      <div class="text reveal l-es"><p>Ensayo en grupo sobre conducción en régimen estacionario. Una fuente de calor dentro de una caja cerrada calienta cuatro paredes distintas: vidrio, pladur y dos paredes compuestas de poliespán, madera y cámara de aire.</p>
+<p>Con termopares a ambos lados de cada capa medimos las temperaturas hasta llegar al régimen estacionario y, a partir de ellas, calculamos el flujo de calor, la conductividad de cada material, los coeficientes de convección y el coeficiente global de cada pared, siempre con su incertidumbre.</p>
+<p>Lo interesante fue ver cuánto pesa cada capa en el aislamiento: el poliespán, con una conductividad del orden de 0,02 W/(m·K), se lleva casi todo el salto de temperatura, mientras que en la madera de al lado apenas cae medio grado.</p><div class="chips"><span>Termopares</span><span>Conducción</span><span>Convección</span><span>Incertidumbre</span></div></div>
+      <div class="text reveal l-en"><p>A group test on steady state conduction. A heat source inside a closed box heats four different walls: glass, plasterboard and two composite walls of polystyrene, wood and an air gap.</p>
+<p>With thermocouples on both sides of each layer we measured temperatures until steady state and from them calculated the heat flux, the conductivity of each material, the convection coefficients and the overall coefficient of each wall, always with its uncertainty.</p>
+<p>The interesting part was seeing how much each layer contributes to insulation: the polystyrene, with a conductivity around 0.02 W/(m·K), takes almost the whole temperature drop, while the wood next to it loses barely half a degree.</p><div class="chips"><span>Thermocouples</span><span>Conduction</span><span>Convection</span><span>Uncertainty</span></div></div>
+      
+      <div class="gallery"><figure class="reveal"><img src="img/casa-termica-montaje.jpg" alt="Montaje con las cuatro paredes." loading="lazy"><figcaption><span class="l-es">Montaje con las cuatro paredes.</span><span class="l-en">Setup with the four walls.</span></figcaption></figure><figure class="reveal"><img src="img/casa-termica-medidas.jpg" alt="Lectura de temperaturas en régimen estacionario." loading="lazy"><figcaption><span class="l-es">Lectura de temperaturas en régimen estacionario.</span><span class="l-en">Reading temperatures at steady state.</span></figcaption></figure></div>
+    </div>
+    <aside class="rail right"></aside>
+  </div>
+</section>
+<section class="proj has-bg no-rails" id="fotoelasticidad">
+  <div class="bgwrap" aria-hidden="true"><video class="bg" data-src="video/bg-fotoelasticidad.mp4" poster="video/bg-fotoelasticidad.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video></div>
+  <div class="proj-grid">
+    <aside class="rail left"></aside>
+    <div class="content">
+      <header class="reveal">
+        <span class="when"><span class="l-es">Ensayo</span><span class="l-en">Test</span></span>
+        <h2><span class="l-es">Fotoelasticidad</span><span class="l-en">Photoelasticity</span></h2>
+        <p class="org"><span class="l-es">Ensayo de fotoelasticidad · UPM</span><span class="l-en">Photoelasticity test · UPM</span></p>
+      </header>
+      <div class="text reveal l-es"><p>Ensayo con un polariscopio. Una probeta de material birrefringente con un agujero central se carga a flexión y, con luz polarizada, el campo de tensiones se hace visible como franjas de colores.</p>
+<p>Al aumentar la carga aparecen más franjas isocromáticas y se agrupan alrededor del agujero y de los apoyos, que es justo donde se concentran las tensiones. Es la forma más directa que he visto de comprobar a simple vista lo que luego calculas con un factor de concentración o con elementos finitos.</p><div class="chips"><span>Fotoelasticidad</span><span>Concentración de tensiones</span><span>Ensayo experimental</span></div></div>
+      <div class="text reveal l-en"><p>A test with a polariscope. A specimen of birefringent material with a central hole is loaded in bending and, under polarised light, the stress field becomes visible as coloured fringes.</p>
+<p>As the load increases more isochromatic fringes appear and gather around the hole and the supports, exactly where stress concentrates. It is the most direct way I have seen to check by eye what you later calculate with a concentration factor or finite elements.</p><div class="chips"><span>Photoelasticity</span><span>Stress concentration</span><span>Experimental testing</span></div></div>
+      <figure class="hclip reveal grow"><video class="clip" data-src="video/fotoelasticidad.mp4" poster="video/fotoelasticidad.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Franjas isocromáticas al cargar la probeta.</span><span class="l-en">Isochromatic fringes as the specimen is loaded.</span></figcaption></figure><figure class="hclip reveal grow"><video class="clip" data-src="video/fotoelasticidad-ensayo.mp4" poster="video/fotoelasticidad-ensayo.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">El ensayo completo, con la explicación del fundamento.</span><span class="l-en">The full test, with the theory behind it.</span></figcaption></figure>
+      
+    </div>
+    <aside class="rail right"></aside>
+  </div>
+</section>
+<section class="proj has-bg" id="gopro">
+  <div class="bgwrap" aria-hidden="true"><video class="bg" data-src="video/bg-gopro.mp4" poster="video/bg-gopro.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video></div>
+  <div class="proj-grid">
+    <aside class="rail left"><figure class="vclip reveal from-left"><video class="clip" data-src="video/gopro-plano.mp4" poster="video/gopro-plano.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Plano de una de las piezas.</span><span class="l-en">Drawing of one of the parts.</span></figcaption></figure></aside>
+    <div class="content">
+      <header class="reveal">
+        <span class="when"><span class="l-es">DAO</span><span class="l-en">CAD course</span></span>
+        <h2><span class="l-es">Soporte para GoPro</span><span class="l-en">GoPro mount</span></h2>
+        <p class="org"><span class="l-es">Dibujo asistido por ordenador · UPM</span><span class="l-en">Computer aided drawing · UPM</span></p>
+      </header>
+      <div class="text reveal l-es"><p>Trabajo de la asignatura de DAO: modelar en CAD un soporte de GoPro real y sacar sus planos. Empezamos midiendo la pieza física, acotando sobre fotos, y a partir de esas medidas levantamos el modelo y los planos de cada componente.</p>
+<p>Por ahora están las medidas y uno de los planos; iré subiendo el modelo completo.</p><div class="chips"><span>DAO</span><span>CAD</span><span>Planos</span><span>Acotación</span></div></div>
+      <div class="text reveal l-en"><p>A project for the CAD drawing course: model a real GoPro mount in CAD and produce its drawings. We started by measuring the physical part and dimensioning on photos, and from those measurements built the model and the drawings of each component.</p>
+<p>For now there are the measurements and one of the drawings; I will add the complete model.</p><div class="chips"><span>CAD</span><span>Drawings</span><span>Dimensioning</span></div></div>
+      
+      <div class="gallery"><figure class="reveal"><img src="img/gopro-medidas-1.jpg" alt="Toma de medidas." loading="lazy"><figcaption><span class="l-es">Toma de medidas.</span><span class="l-en">Taking measurements.</span></figcaption></figure><figure class="reveal"><img src="img/gopro-medidas-2.jpg" alt="Cotas del soporte." loading="lazy"><figcaption><span class="l-es">Cotas del soporte.</span><span class="l-en">Mount dimensions.</span></figcaption></figure></div>
+    </div>
+    <aside class="rail right"></aside>
+  </div>
+</section>
+<section class="proj has-bg" id="kart">
+  <div class="bgwrap" aria-hidden="true"><video class="bg" data-src="video/bg-kart.mp4" poster="video/bg-kart.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video></div>
+  <div class="proj-grid">
+    <aside class="rail left"><figure class="vclip reveal from-left"><video class="clip" data-src="video/kart-vista.mp4" poster="video/kart-vista.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">El kart en el taller de casa.</span><span class="l-en">The kart in my home workshop.</span></figcaption></figure><figure class="vclip reveal from-left"><video class="clip" data-src="video/kart-freno-2.mp4" poster="video/kart-freno-2.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Montaje del freno en el chasis.</span><span class="l-en">Fitting the brake to the chassis.</span></figcaption></figure><figure class="vclip reveal from-left"><video class="clip" data-src="video/kart-medida.mp4" poster="video/kart-medida.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Midiendo una pieza para modelarla en CAD.</span><span class="l-en">Measuring a part to model it in CAD.</span></figcaption></figure></aside>
+    <div class="content">
+      <header class="reveal">
+        <span class="when"><span class="l-es">desde 2023</span><span class="l-en">since 2023</span></span>
+        <h2><span class="l-es">Restauración de un kart de competición</span><span class="l-en">Racing kart restoration</span></h2>
+        <p class="org"><span class="l-es">Proyecto personal</span><span class="l-en">Personal project</span></p>
+      </header>
+      <div class="text reveal l-es"><p>Un kart de competición de los años 2000 que estoy devolviendo a pista por mi cuenta, revisando el chasis, los mandos, el freno y la transmisión, y diseñando en CAD las piezas que hay que rehacer.</p>
+<p>Las piezas que ya no se encuentran las fabrico o las adapto, con soldadura MIG cuando hace falta, y ajusto holguras y tolerancias para que todo vuelva a trabajar como debe. Es donde más he aprendido de taller: medir, desmontar, entender por qué algo falla y arreglarlo con lo que hay.</p><div class="chips"><span>Taller</span><span>Soldadura MIG</span><span>Fabricación a medida</span><span>Puesta a punto</span></div></div>
+      <div class="text reveal l-en"><p>A racing kart from the 2000s that I am bringing back to the track on my own, going through the chassis, controls, brakes and transmission, and designing in CAD the parts that need to be remade.</p>
+<p>Parts that can no longer be found I make or adapt, with MIG welding when needed, and I adjust clearances and tolerances so everything works as it should again. It is where I have learned the most about workshop work: measuring, taking things apart, understanding why something fails and fixing it with what you have.</p><div class="chips"><span>Workshop</span><span>MIG welding</span><span>Custom parts</span><span>Setup</span></div></div>
+      
+      
+    </div>
+    <aside class="rail right"><figure class="vclip reveal from-right"><video class="clip" data-src="video/kart-freno-1.mp4" poster="video/kart-freno-1.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Revisión del sistema de freno.</span><span class="l-en">Checking the brake system.</span></figcaption></figure><figure class="vclip reveal from-right"><video class="clip" data-src="video/kart-bomba.mp4" poster="video/kart-bomba.jpg" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" aria-hidden="true"></video><figcaption><span class="l-es">Bomba de freno y varillaje.</span><span class="l-en">Brake master cylinder and linkage.</span></figcaption></figure></aside>
+  </div>
+</section>
+<section class="proj no-rails" id="ema">
+  
+  <div class="proj-grid">
+    <aside class="rail left"></aside>
+    <div class="content">
+      <header class="reveal">
+        <span class="when"><span class="l-es">julio 2024</span><span class="l-en">July 2024</span></span>
+        <h2><span class="l-es">Mecánica básica de motocicletas</span><span class="l-en">Motorcycle mechanics course</span></h2>
+        <p class="org"><span class="l-es">EMA Competición</span><span class="l-en">EMA Competición</span></p>
+      </header>
+      <div class="text reveal l-es"><p>Formación práctica en taller con el equipo de EMA Competición, antes de entrar en MotoStudent. Fue mi primer contacto serio con una moto de competición por dentro, y mucho de lo que aprendí ahí lo uso ahora en el equipo.</p>
+<ul><li>Montaje completo de la moto e integración de sistemas: colocación del motor, recorrido del cableado y cómo la distribución de los componentes y sus interferencias afectan a la dinámica.</li><li>Montaje y desmontaje de neumáticos en la llanta y equilibrado de ruedas para evitar vibraciones y asegurar la estabilidad en pista.</li><li>Inspección y mantenimiento de motores de dos y cuatro tiempos: diagnóstico de fallos habituales, desgaste de componentes y mantenimiento preventivo.</li></ul><div class="chips"><span>Mecánica de motos</span><span>Motores 2T y 4T</span><span>Equilibrado</span><span>Diagnóstico</span></div></div>
+      <div class="text reveal l-en"><p>Practical workshop training with the EMA Competición team, before I joined MotoStudent. It was my first serious look inside a racing bike, and a lot of what I learned there I now use in the team.</p>
+<ul><li>Full assembly of the bike and system integration: engine placement, wiring routes and how component layout and interference affect the dynamics.</li><li>Fitting and removing tyres on the rim and balancing wheels to avoid vibration and keep the bike stable on track.</li><li>Inspection and maintenance of two stroke and four stroke engines: diagnosing common faults, component wear and preventive maintenance.</li></ul><div class="chips"><span>Motorcycle mechanics</span><span>2T and 4T engines</span><span>Balancing</span><span>Diagnosis</span></div></div>
+      
+      <div class="gallery"><figure class="reveal"><img src="img/ema-equilibrado.jpg" alt="Equilibrado de rueda." loading="lazy"><figcaption><span class="l-es">Equilibrado de rueda.</span><span class="l-en">Wheel balancing.</span></figcaption></figure><figure class="reveal"><img src="img/ema-montaje.jpg" alt="Montaje e integración." loading="lazy"><figcaption><span class="l-es">Montaje e integración.</span><span class="l-en">Assembly and integration.</span></figcaption></figure><figure class="reveal"><img src="img/ema-motor.jpg" alt="Mantenimiento de motor." loading="lazy"><figcaption><span class="l-es">Mantenimiento de motor.</span><span class="l-en">Engine maintenance.</span></figcaption></figure></div>
+    </div>
+    <aside class="rail right"></aside>
+  </div>
+</section>
   </main>
 
   <footer class="site"><div class="wrap">© 2026 Miguel Ángel Serrano García</div></footer>
+  <script src="portfolio.js"></script>
 </body>
 </html>
