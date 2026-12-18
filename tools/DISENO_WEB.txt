@@ -158,3 +158,15 @@ python3 tools/step_to_glb.py estribo.step portfolio/model/estribo.glb [tol_mm=0.
   Reto Ingenio Acciona/IRSST, casa térmica, fotoelasticidad; y enlazar la web.
 - Añadir la web en Contact info y en Featured (enlace al portfolio).
 - Certificaciones: falta Dibujo/CAM si quiere; la licencia 2025 caducada puede ir agrupada.
+
+-------------------------------------------------------------------
+11. TEST DE GUSTOS (18 dic 2026, respuestas de Miguel Ángel)
+-------------------------------------------------------------------
+- Paleta: BLANCO TÉCNICO (fondo #f5f5f2, texto negro, acento azul plano #1f4e8c,
+  líneas finas). Descartó grafito y oro, negro y naranja, verde neón.
+- Tipografía: MEZCLA, condensada (Anton) para títulos y serif para textos.
+- Movimiento: MUCHO, CINEMATOGRÁFICO (objetos fijos que giran, carruseles,
+  transiciones largas).
+- Portada: ESTRIBO 3D GIRANDO en el centro, que reacciona al ratón.
+=> Se aplica a toda la web. Vídeos de fondo en gris sobre blanco con
+   mix-blend-mode: multiply y opacidad baja; textos oscuros.

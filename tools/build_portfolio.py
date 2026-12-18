@@ -342,7 +342,7 @@ page = '''<!doctype html>
   <script src="''' + V('../assets/theme.js') + '''"></script>
   <script src="''' + V('../assets/lang.js') + '''"></script>
 </head>
-<body>
+<body class="tech">
   <header class="site">
     <div class="wrap">
       <a class="brand" href="../">Miguel Ángel Serrano García</a>

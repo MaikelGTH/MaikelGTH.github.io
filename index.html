@@ -10,10 +10,10 @@
   <meta property="og:description" content="Portfolio: motores de competición, admisión, CAD, CFD, fabricación y pista.">
   <meta property="og:url" content="https://miguelangelserranogarcia.com/">
   <meta property="og:type" content="profile">
-  <meta property="og:image" content="https://miguelangelserranogarcia.com/assets/hero.jpg">
+  <meta property="og:image" content="https://miguelangelserranogarcia.com/portfolio/img/estribo-mecanizado.jpg">
   <link rel="stylesheet" href="assets/style.css?v=6bbdd5a7">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
-  <link rel="stylesheet" href="assets/home.css?v=f127a870">
+  <link rel="stylesheet" href="assets/home.css?v=799565d7">
   <script src="assets/theme.js?v=f73cdef7"></script>
   <script src="assets/lang.js?v=f9694338"></script>
   <script type="application/ld+json">
@@ -45,20 +45,28 @@
   </header>
 
   <section class="hero" aria-label="Inicio">
-    <video class="hero-bg" src="assets/hero.mp4?v=2559ae10" poster="assets/hero.jpg" autoplay muted loop playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    <div class="hero-word" aria-hidden="true"><span>MIGUEL ÁNGEL</span><span>SERRANO GARCÍA</span></div>
+    <canvas class="peg" data-model="portfolio/model/estribo.glb" aria-hidden="true"></canvas>
+    <div class="dims" aria-hidden="true">
+      <span class="dim d1"><b>Ø 21</b></span>
+      <span class="dim d2"><b>88</b> mm</span>
+      <span class="dim d3">6082-T6</span>
+      <span class="dim d4"><b>−60 %</b> <span class="l-es">peso</span><span class="l-en">weight</span></span>
+    </div>
+    <p class="fig">FIG. 01 · <span class="l-es">ESTRIBO</span><span class="l-en">FOOTPEG</span> · UPM MOTOSTUDENT PETROL · <span class="l-es">MUEVE EL RATÓN</span><span class="l-en">MOVE THE MOUSE</span></p>
     <div class="hero-in">
-      <p class="eyebrow"><span class="l-es">Ingeniería Mecánica · UPM · Motores y vibraciones</span><span class="l-en">Mechanical Engineering · UPM · Engines and vibrations</span></p>
-      <h1><span class="line">Miguel Ángel</span><span class="line">Serrano García</span></h1>
-      <p class="lead"><span class="l-es">Motores de competición, del CFD al taller y a la pista.</span><span class="l-en">Racing engines, from CFD to the workshop and the track.</span></p>
+      <div>
+        <p class="eyebrow"><span class="l-es">Ingeniería Mecánica · UPM · Motores y vibraciones</span><span class="l-en">Mechanical Engineering · UPM · Engines and vibrations</span></p>
+        <p class="lead"><span class="l-es">Motores de competición, del CFD al taller y a la pista.</span><span class="l-en">Racing engines, from CFD to the workshop and the track.</span></p>
+        <p class="status"><i></i><span class="l-es">Busco prácticas desde febrero de 2027 · Madrid</span><span class="l-en">Looking for an internship from February 2027 · Madrid</span></p>
+      </div>
       <div class="cta">
         <a class="big" href="portfolio/"><span class="l-es">Ver portfolio</span><span class="l-en">View portfolio</span> <span>→</span></a>
         <a class="small" href="#experiencia"><span class="l-es">Experiencia</span><span class="l-en">Experience</span></a>
         <a class="small" href="#herramientas"><span class="l-es">Herramientas</span><span class="l-en">Tools</span></a>
         <a class="small" href="#contacto"><span class="l-es">Contacto</span><span class="l-en">Contact</span></a>
       </div>
-      <p class="status"><i></i><span class="l-es">Busco prácticas de ingeniería desde febrero de 2027 · Madrid</span><span class="l-en">Looking for an engineering internship from February 2027 · Madrid</span></p>
     </div>
-    <p class="hint"><span class="l-es">Baja</span><span class="l-en">Scroll</span></p>
   </section>
 
   <section class="statement"><p class="words l-es"><span class="w">Desarrollo</span> <span class="w">motores</span> <span class="w">de</span> <span class="w">competición.</span> <span class="w">Me</span> <span class="w">gusta</span> <span class="w">llevar</span> <span class="w">cada</span> <span class="w">pieza</span> <span class="w">de</span> <span class="w">la</span> <span class="w">simulación</span> <span class="w">al</span> <span class="w">taller</span> <span class="w">y</span> <span class="w">del</span> <span class="w">taller</span> <span class="w">a</span> <span class="w">la</span> <span class="w">pista.</span></p><p class="words l-en"><span class="w">I</span> <span class="w">develop</span> <span class="w">racing</span> <span class="w">engines.</span> <span class="w">I</span> <span class="w">like</span> <span class="w">taking</span> <span class="w">each</span> <span class="w">part</span> <span class="w">from</span> <span class="w">simulation</span> <span class="w">to</span> <span class="w">the</span> <span class="w">workshop</span> <span class="w">and</span> <span class="w">from</span> <span class="w">the</span> <span class="w">workshop</span> <span class="w">to</span> <span class="w">the</span> <span class="w">track.</span></p></section>
@@ -174,6 +182,8 @@
   </main>
 
   <footer class="site"><div class="wrap">© 2026 Miguel Ángel Serrano García · Madrid</div></footer>
-  <script src="assets/home.js?v=84eb4ddc"></script>
+  <script src="assets/home.js?v=c62bfc04"></script>
+  <script type="importmap">{"imports":{"three":"./portfolio/vendor/three/three.module.js","three/addons/":"./portfolio/vendor/three/addons/"}}</script>
+  <script type="module" src="assets/peg3d.js?v=cf689d04"></script>
 </body>
 </html>

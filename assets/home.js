@@ -15,7 +15,7 @@
   if (io) {
     var pl = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { rootMargin: '200px' });
     q('video.clip').forEach(function (v) { pl.observe(v); });
-    var hero = document.querySelector('.hero-bg');
+    var hero = null;
     if (hero) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !reduce) hero.play().catch(function(){}); else hero.pause(); }); }).observe(hero);
   }
   if (reduce) { var h = document.querySelector('.hero-bg'); if (h) h.pause(); }
