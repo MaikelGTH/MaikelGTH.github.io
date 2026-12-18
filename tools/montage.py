@@ -11,7 +11,7 @@ GROUPS = {
  'escape': ['escape-moto'],
  'fotoelasticidad': ['fotoelasticidad','fotoelasticidad-ensayo'],
  'gopro': ['gopro-plano'],
- 'kart': ['kart-vista','kart-freno-1','kart-freno-2','kart-bomba','kart-medida'],
+ 'kart': ['kart-taller','kart-vista','kart-freno-1','kart-freno-2','kart-bomba','kart-medida'],
 }
 def dur(f):
     return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f]).decode())

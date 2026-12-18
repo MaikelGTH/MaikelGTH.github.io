@@ -177,6 +177,7 @@ PROJECTS = [
       'Parts that can no longer be found I make or adapt, with MIG welding when needed, and I adjust clearances and tolerances so everything works as it should again. It is where I have learned the most about workshop work: measuring, taking things apart, understanding why something fails and fixing it with what you have.'],
   chips=(['Taller', 'Soldadura MIG', 'Fabricación a medida', 'Puesta a punto'], ['Workshop', 'MIG welding', 'Custom parts', 'Setup']),
   media=[('v', 'kart-vista', 'El kart en el taller de casa.', 'The kart in my home workshop.'),
+         ('v', 'kart-taller', 'Trabajando en el kart en el taller.', 'Working on the kart in the workshop.'),
          ('v', 'kart-freno-1', 'Revisión del sistema de freno.', 'Checking the brake system.'),
          ('v', 'kart-freno-2', 'Montaje del freno en el chasis.', 'Fitting the brake to the chassis.'),
          ('v', 'kart-bomba', 'Bomba de freno y varillaje.', 'Brake master cylinder and linkage.'),
