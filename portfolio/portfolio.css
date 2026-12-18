@@ -231,3 +231,33 @@ video.clip, video.bg { pointer-events: none; user-select: none; -webkit-user-sel
 /* Oscuro (por defecto): acento beige */
 [data-theme="dark"] .proj.has-bg { --gold: #d4b98a; --accent: #d4b98a; }
 [data-theme="dark"] .proj.has-bg a { color: #e2cba0; }
+
+/* Modo claro: proyectos alternos en azul de plano, con el vídeo de fondo teñido de azul */
+[data-theme="light"] body.tech .proj.azul { background-color: #102c5c; color: #f2f6fb;
+  --fg: #f2f6fb; --muted: #a9bcd6; --line: rgba(255,255,255,.18); --surface: rgba(255,255,255,.06); --gold: #9fc3f0; --accent: #9fc3f0;
+  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px; border-top: 0; }
+[data-theme="light"] body.tech .proj.azul a { color: #cfe1fa; }
+[data-theme="light"] body.tech .proj.azul .bgwrap { background: #102c5c; }
+[data-theme="light"] body.tech .proj.azul .bgwrap video { filter: grayscale(1) contrast(1.15) brightness(1.1); mix-blend-mode: screen; }
+[data-theme="light"] body.tech .proj.azul.in-view .bgwrap video { opacity: .2; }
+[data-theme="light"] body.tech .proj.azul.has-bg::after { background: radial-gradient(ellipse 55% 75% at 50% 45%, rgba(16,44,92,.72), rgba(16,44,92,.25) 75%),
+  linear-gradient(to bottom, #102c5c, transparent 14%, transparent 86%, #102c5c); }
+[data-theme="light"] body.tech .proj.azul .content h2 { color: #ffffff; }
+[data-theme="light"] body.tech .proj.azul .content header .when { color: #9fc3f0; }
+[data-theme="light"] body.tech .proj.azul .content .org { color: #a9bcd6; }
+[data-theme="light"] body.tech .proj.azul .content .text { color: #dbe5f2; }
+[data-theme="light"] body.tech .proj.azul .chips span { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.22); color: #e6eef8; }
+[data-theme="light"] body.tech .proj.azul .gallery figure { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.18); }
+[data-theme="light"] body.tech .proj.azul figcaption { color: #a9bcd6; }
+[data-theme="light"] body.tech .proj.azul .vclip video, [data-theme="light"] body.tech .proj.azul .hclip video { box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+[data-theme="light"] body.tech .proj.azul + .proj { border-top: 0; }
+/* Cabecera del portfolio en azul de plano */
+[data-theme="light"] body.tech .page-head { background-color: #163468; color: #f2f6fb; border-bottom: 0;
+  background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px; }
+[data-theme="light"] body.tech .page-head h1 { color: #ffffff; }
+[data-theme="light"] body.tech .page-head .lead { color: #dbe5f2; }
+[data-theme="light"] body.tech .page-head .eyebrow { color: #9fc3f0; }

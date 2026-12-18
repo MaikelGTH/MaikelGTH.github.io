@@ -163,13 +163,13 @@ page = f'''<!doctype html>
       <nav>
         <a href="portfolio/">Portfolio</a>
         <a href="#experiencia">{L('Experiencia', 'Experience')}</a>
-        <a href="#herramientas">{L('Herramientas', 'Tools')}</a>
+        <a href="#formacion">{L('Formación', 'Education')}</a>
         <a href="#contacto">{L('Contacto', 'Contact')}</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero" aria-label="Inicio">
+  <section class="hero bp" aria-label="Inicio">
     <div class="hero-bg" aria-hidden="true"><video class="clip" src="assets/hero.mp4" poster="assets/hero.jpg" muted autoplay loop playsinline preload="metadata" disablepictureinpicture></video></div>
     <div class="hero-word" aria-hidden="true"><span>MIGUEL ÁNGEL</span><span>SERRANO GARCÍA</span></div>
     <canvas class="peg" data-model="portfolio/model/estribo.glb" aria-hidden="true"></canvas>
@@ -197,14 +197,6 @@ page = f'''<!doctype html>
 
   <section class="statement"><p class="words l-es">{words(STATEMENT[0])}</p><p class="words l-en">{words(STATEMENT[1])}</p></section>
 
-  <section class="hscroll" id="portfolio" aria-label="Portfolio">
-    <div class="sticky">
-      <div class="hs-head"><span class="kicker">Portfolio</span><h2>{L('Proyectos destacados', 'Featured projects')}</h2><a href="portfolio/">{L('Todos los proyectos →', 'All projects →')}</a></div>
-      <div class="track">{featured()}</div>
-      <div class="bar"><i></i></div>
-    </div>
-  </section>
-
   <section class="stats bp">
     <div><b data-count="12">0</b><span>{L('proyectos en el portfolio', 'projects in the portfolio')}</span></div>
     <div><b><em>−</em><i data-count="60">0</i><em>%</em></b><span>{L('de peso en el estribo frente al comercial', 'footpeg weight against the commercial one')}</span></div>
@@ -218,15 +210,12 @@ page = f'''<!doctype html>
       <ul class="tl">{experience()}</ul>
     </section>
 
-    <section class="block bp bpwrap" id="herramientas">
-      <span class="bp-label">{L("LÁMINA 02 · HERRAMIENTAS", "SHEET 02 · TOOLS")}</span>
-      <div class="sec-head reveal"><span class="kicker">02</span><h2>{L('Herramientas y simuladores', 'Tools and simulators')}</h2></div>
-      <p class="intro reveal">{L('Programas que he escrito para entender mejor lo que diseño. Se usan desde el navegador.', 'Programs I wrote to understand what I design. They run in the browser.')}</p>
-      <div class="tgrid">{tools()}</div>
-    </section>
 
-    <section class="block" id="formacion">
-      <div class="sec-head reveal"><span class="kicker">03</span><h2>{L('Formación y cursos', 'Education and courses')}</h2></div>
+
+
+
+    <section class="block bp bpwrap" id="formacion">
+      <div class="sec-head reveal"><span class="kicker">02</span><h2>{L('Formación y cursos', 'Education and courses')}</h2></div>
       <div class="edu reveal">
         <h3>{L('Grado en Ingeniería Mecánica', 'BSc Mechanical Engineering')}</h3>
         <p>Universidad Politécnica de Madrid · 2023 – 2027</p>
@@ -236,7 +225,7 @@ page = f'''<!doctype html>
     </section>
 
     <section class="block" id="representacion">
-      <div class="sec-head reveal"><span class="kicker">04</span><h2>{L('Representación universitaria', 'University representation')}</h2></div>
+      <div class="sec-head reveal"><span class="kicker">03</span><h2>{L('Representación universitaria', 'University representation')}</h2></div>
       <ul class="courses">
         <li class="reveal"><span class="when">{L('2023 – actualidad', '2023 – present')}</span><strong>{L('Delegado de clase y de titulación', 'Class and degree representative')}</strong><span class="org">{L('Grado en Ingeniería Mecánica · UPM', 'Mechanical Engineering degree · UPM')}</span></li>
         <li class="reveal"><span class="when">2025 – 2026</span><strong>{L('Consejo de Departamento', 'Department Council')}</strong><span class="org">{L('Ingeniería Mecánica, Química y Diseño Industrial · UPM', 'Mechanical, Chemical and Industrial Design Engineering · UPM')}</span></li>
@@ -244,16 +233,32 @@ page = f'''<!doctype html>
       </ul>
     </section>
 
-    <section class="block" id="competencias">
-      <div class="sec-head reveal"><span class="kicker">05</span><h2>{L('Competencias', 'Skills')}</h2></div>
+    <section class="block bp bpwrap" id="competencias">
+      <div class="sec-head reveal"><span class="kicker">04</span><h2>{L('Competencias', 'Skills')}</h2></div>
       <div class="skills reveal">
         <div><h3>{L('Diseño y cálculo', 'Design and analysis')}</h3><p>3DEXPERIENCE · Fusion 360 · Inventor · AutoCAD · Ansys · STAR-CCM+ · {L('simulación 1D de motores', '1D engine simulation')}</p></div>
-        <div><h3>{L('Programación', 'Programming')}</h3><p>Python · MATLAB · JavaScript · {L('código G (Fagor)', 'G code (Fagor)')} · Arduino</p></div>
-        <div><h3>{L('Fabricación', 'Manufacturing')}</h3><p>{L('CAM y CNC · soldadura MIG · impresión 3D · fibra de carbono · taller', 'CAM and CNC · MIG welding · 3D printing · carbon fibre · workshop')}</p></div>
+        <div><h3>{L('Programación', 'Programming')}</h3><p>Python · MATLAB · {L('código G (Fagor)', 'G code (Fagor)')} · Arduino</p></div>
+        <div><h3>{L('Fabricación', 'Manufacturing')}</h3><p>{L('CAM y CNC · impresión 3D · fibra de carbono · taller', 'CAM and CNC · 3D printing · carbon fibre · workshop')}</p></div>
         <div><h3>{L('Idiomas', 'Languages')}</h3><p>{L('Español nativo · Inglés C1 (IELTS Academic 7.0)', 'Spanish native · English C1 (IELTS Academic 7.0)')}</p></div>
       </div>
     </section>
 
+    <section class="block" id="herramientas">
+      <div class="sec-head reveal"><span class="kicker">05</span><h2>{L('Herramientas y simuladores', 'Tools and simulators')}</h2></div>
+      <p class="intro reveal">{L('Programas que he escrito para entender mejor lo que diseño. Se usan desde el navegador.', 'Programs I wrote to understand what I design. They run in the browser.')}</p>
+      <div class="tgrid">{tools()}</div>
+    </section>
+  </main>
+
+  <section class="hscroll bp" id="portfolio" aria-label="Portfolio">
+    <div class="sticky">
+      <div class="hs-head"><span class="kicker">06 · Portfolio</span><h2>{L('Proyectos destacados', 'Featured projects')}</h2><a href="portfolio/">{L('Todos los proyectos →', 'All projects →')}</a></div>
+      <div class="track">{featured()}</div>
+      <div class="bar"><i></i></div>
+    </div>
+  </section>
+
+  <div class="main2">
     <section class="contact" id="contacto">
       <p class="kicker">{L('Contacto', 'Contact')}</p>
       <h2><a href="mailto:contacto@miguelangelserranogarcia.com">contacto@miguelangelserranogarcia.com</a></h2>
@@ -263,7 +268,7 @@ page = f'''<!doctype html>
         <a class="small" href="portfolio/">Portfolio</a>
       </div>
     </section>
-  </main>
+  </div>
 
   <footer class="site"><div class="wrap">© 2026 Miguel Ángel Serrano García · Madrid</div></footer>
   <script src="{V('assets/home.js')}"></script>
